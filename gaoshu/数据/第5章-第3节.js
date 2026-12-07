@@ -49,7 +49,7 @@
         { from: "SUB", to: "ODD", label: "令 x=−t 证出" },
         { from: "SUB", to: "SIN", label: "令 x=π−t 证出" },
         { from: "SUB", to: "PER", label: "平移证出" },
-        { from: "SUB", to: "REV", label: "区间不变的换元" },
+        { from: "SIN", to: "REV", label: "同一种代换" },
         { from: "PARTS", to: "WAL", label: "递推证出" },
         { from: "SIN", to: "WAL", label: "化到 [0, π/2]" }
       ],
