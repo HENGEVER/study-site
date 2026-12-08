@@ -175,7 +175,7 @@
         idea: {
           key: R`衰变速度就是 $\frac{\mathrm dM}{\mathrm dt}$，==减少所以取负号==：$\frac{\mathrm dM}{\mathrm dt}=-\lambda M$（$\lambda>0$）。`,
           how: [R`++列方程++和初值 $M|_{t=0}=M_0$`, R`++分离积分++`, R`++定常数++`],
-          refs: [{ src: "教材 p297", text: R`由于 $M$ 随时间 $t$ 的增加而减少，故 $\frac{\mathrm dM}{\mathrm dt}<0$` }]
+          refs: [{ src: "教材 p297", text: R`$\lambda$ 前置负号是由于当 $t$ 增加时 $M$ 单调减少，即 $\frac{\mathrm dM}{\mathrm dt}<0$ 的缘故.` }]
         },
         think: R`和 $y'=ky$ 一样，解是指数函数。`,
         first: R`$\dfrac{\mathrm dM}{M}=-\lambda\,\mathrm dt$`,
