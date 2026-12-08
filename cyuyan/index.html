@@ -10,7 +10,7 @@
 标题: C语言知识网页（页面框架）
 写入者: C语言科目项目
 创建日期: 2026-10-21
-更新日期: 2026-10-21
+更新日期: 2026-10-28
 状态: 进行中
 用法见同文件夹「说明.md」。框架只写一次；加小节 = 在「数据/」放一个数据文件 + 在下面 DATA_FILES 加一行。
 -->
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
 <style>
-/* 布局：左侧目录（章 → 节 → 章末），右侧一节一页：关系图 → 知识点 / 例题代码 / 易错点；另有「复习」页按间隔安排的混合抽查 */
+/* 布局：左侧目录（章 → 节 → 章末），右侧一节一页：关系图 → 知识点 / 题型梳理 / 易错点；另有「复习」页按间隔安排的混合抽查 */
 :root {
   --paper: #f5f7f9; --sheet: #ffffff; --ink: #18212b; --muted: #5a6775; --line: #d9e0e7; --edge: #9aa8b6;
   --grid: rgba(29, 95, 166, 0.055);
@@ -26,6 +26,7 @@
   --k-map: #4a5d78; --k-map-soft: #e9edf3;
   --yan: #6c43a6; --yan-soft: #efe8f8;
   --warn: #b0561a; --warn-soft: #fbeee3;
+  --hl-k-bg: #fde9a6; --hl-k: #4a3500; --hl-a: #1a56b0; --hl-w: #b32d2d; --hl-w-bg: #fbe3e3;
   --ok: #2b7649; --ok-soft: #e3f2e9; --mid: #94680d; --mid-soft: #f7efda; --bad: #ae3838; --bad-soft: #f8e5e5;
   --f-display: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
   --f-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
@@ -40,6 +41,7 @@
     --yan: #b893ef; --yan-soft: #281f3c;
     --warn: #ee9f5f; --warn-soft: #33231a; --ok: #6fcb95; --ok-soft: #16301f;
     --mid: #e3bd62; --mid-soft: #30281a; --bad: #ef8b8b; --bad-soft: #381d1d;
+    --hl-k-bg: #54420f; --hl-k: #ffe9a8; --hl-a: #8dbcff; --hl-w: #ff9d9d; --hl-w-bg: #3e1f1f;
     color-scheme: dark;
   }
 }
@@ -50,6 +52,7 @@
   --yan: #b893ef; --yan-soft: #281f3c;
   --warn: #ee9f5f; --warn-soft: #33231a; --ok: #6fcb95; --ok-soft: #16301f;
   --mid: #e3bd62; --mid-soft: #30281a; --bad: #ef8b8b; --bad-soft: #381d1d;
+  --hl-k-bg: #54420f; --hl-k: #ffe9a8; --hl-a: #8dbcff; --hl-w: #ff9d9d; --hl-w-bg: #3e1f1f;
   color-scheme: dark;
 }
 [hidden] { display: none !important; }
@@ -141,6 +144,7 @@ h3 { font: 700 16px/1.4 var(--f-display); margin: 0; }
 .cover-on .ci:not(.show) .cov * { pointer-events: none; }
 .cover-on .ci:not(.show) { cursor: pointer; }
 .cov { transition: filter .2s, opacity .2s; }
+.cover-on .tcard:not(:has(.ci.show)) .nm-tail { filter: blur(6px); opacity: .55; user-select: none; }
 .reveal-hint { display: none; font-size: 12px; color: var(--accent); font-weight: 400; }
 .cover-on .ci:not(.show) .reveal-hint { display: inline; }
 
@@ -328,6 +332,10 @@ span.th { color: #c01f1f; font-weight: 600; text-decoration: underline 2px #e066
 .refs-h { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
 .ref .src { display: block; }
 .back { display: grid; gap: 10px; border-top: 1px dashed var(--line); padding-top: 12px; }
+/* 标记：==关键词/关键点== 黄底；++步骤动作句++ 蓝字；!!易错提醒!! 红字红底。代码块和 ‹› 里不认标记 */
+mark.hl { background: var(--hl-k-bg); color: var(--hl-k); border-radius: 3px; padding: 0 3px; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.act { color: var(--hl-a); font-weight: 600; }
+.wr { color: var(--hl-w); background: var(--hl-w-bg); border-radius: 3px; padding: 0 3px; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .first { background: var(--accent-soft); border-radius: var(--r); padding: 6px 12px; font-weight: 500; }
 .steps { margin: 0; padding-left: 1.3em; }
 .steps li { margin: 4px 0; }
@@ -445,6 +453,11 @@ a.ch-card:hover { border-color: var(--accent); }
 .wr .wr-f { margin:6px 0; line-height:1.7; }
 .wr .wr-cause { background:var(--bad-soft); color:var(--bad); border-radius:6px; padding:1px 8px; font-size:12px; }
 .wr details { margin:6px 0; } .wr summary { cursor:pointer; color:var(--accent); }
+.wr .wr-teach { background:var(--accent); color:#fff; border-radius:6px; padding:1px 7px; font-size:12px; font-weight:700; }
+.wr .wr-wk { font-size:12px; border-radius:6px; padding:1px 8px; background:var(--line); }
+.wr .wr-wk.ok { background:var(--ok); color:#fff; } .wr .wr-wk.bad { background:var(--bad); color:#fff; }
+.wr-sum { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+.wr-sum .chip { text-decoration:none; cursor:pointer; } .wr-sum .chip.on { outline:2px solid var(--accent); }
 .wr-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
 .wr .wr-teach { background:var(--accent); color:#fff; border-radius:6px; padding:1px 7px; font-size:12px; font-weight:700; }
 .wr .wr-wk { font-size:12px; border-radius:6px; padding:1px 8px; background:var(--line); }
@@ -660,7 +673,7 @@ window.KB = {
   wrong: [], addWrong(a) { this.wrong.push(...a); }
 };
 
-/* ===== 4. 记录（本机浏览器）：marks = 例题代码卡 ✓△✗；srs = 复习间隔 ===== */
+/* ===== 4. 记录（本机浏览器）：marks = 题型卡 ✓△✗；srs = 复习间隔 ===== */
 const STORE_KEY = "cyuyan-kb-v1";
 let store = { marks: {}, srs: {}, ui: {}, stars: {}, starT: {}, notes: {}, noteT: {}, del: {} };
 try { const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); if (s && s.marks) store = Object.assign({ srs: {}, ui: {}, stars: {}, starT: {}, notes: {}, noteT: {}, del: {} }, s); } catch (e) {}
@@ -930,6 +943,11 @@ function md(s) {
   html = html.replace(/\x01(\d+)\x01/g, (m, i) => ics[i]);
   return html.replace(/\x00(\d+)\x00/g, (m, i) => blocks[i]);
 }
+/* 三色标记 ==关键词== ++动作句++ !!易错!!。== ++ 也是 C 运算符，所以要求：记号前后不能紧挨字母数字或运算符（VC++6.0、a++、!= 都不会被当成标记），
+   记号里面首尾不能是空格（"+ - ++ --" 这种运算符列表不会被当成标记）。正文里写运算符最好仍放进 ‹›。 */
+const MARK_RE = ["==", "\\+\\+", "!!"].map(k => new RegExp(`(?<![A-Za-z0-9_+=!<>&;])${k}(?=\\S)(.+?)(?<=\\S)${k}(?![A-Za-z0-9_+=!])`, "g"));
+function marks(h) { return h.replace(MARK_RE[0], '<mark class="hl">$1</mark>').replace(MARK_RE[1], '<span class="act">$1</span>').replace(MARK_RE[2], '<span class="wr">$1</span>'); }
+function unmark(t) { return String(t || "").replace(MARK_RE[0], "$1").replace(MARK_RE[1], "$1").replace(MARK_RE[2], "$1"); }
 function typeset(el) {
   if (window.renderMathInElement) {
     renderMathInElement(el, { ignoredClasses: ["lz"], delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
@@ -1058,7 +1076,7 @@ function renderChapterEnd(n) {
   const have = c.sections.filter(s => KB.sections[s[0]]).length;
   if (!d) {
     $("#main").innerHTML = `<div class="eyebrow">第${CN[n]}章 ${esc(c.title)} · 章末</div><h1>期末与等考提升</h1>
-      <div class="empty panel"><h2>还没生成</h2><p>本章 ${c.sections.length} 节已生成 ${have} 节。全部小节生成后，这里放本章的拓展内容：教材里的小结和习题、辅导书对应实验和习题参考解答，以及期末考试卷、全国计算机等级考试二级 C 语言大纲里覆盖但教材没细讲的部分，同样做成关系图、例题代码卡和易错点。</p></div>`;
+      <div class="empty panel"><h2>还没生成</h2><p>本章 ${c.sections.length} 节已生成 ${have} 节。全部小节生成后，这里放本章的拓展内容：教材里的小结和习题、辅导书对应实验和习题参考解答，以及期末考试卷、全国计算机等级考试二级 C 语言大纲里覆盖但教材没细讲的部分，同样做成关系图、题型卡和易错点。</p></div>`;
     return;
   }
   renderSection(d, true);
@@ -1311,6 +1329,11 @@ function tallyHtml(d) {
   (d.types || []).forEach(t => { const k = d.id + "/" + t.id, m = lastMark(k); if (isKey(k)) cnt.mid++; if (m && m.d === today() && (m.r === "bad" || m.r === "hint")) cnt[m.r]++; if (srsOf(k)) cnt.redo++; });
   return `<span>今天 ✗ ${cnt.bad}</span><span>提示 ${cnt.hint}</span><span>本节待重做 ${cnt.redo}</span><span>△ 重点 ${cnt.mid}</span>`;
 }
+// 卡名里"："后面常是方法，遮住通法时一并模糊，翻开通法后恢复
+function nameHtml(n) {
+  const m = /^([^：]*：)(.+)$/.exec(n);
+  return m ? `${md(m[1])}<span class="nm-tail">${md(m[2])}</span>` : md(n);
+}
 /* 题型卡背面：点「看背面」才生成，没点开时页面里没有第一步、解答和易错 */
 function traceHtml(tr) {
   if (!tr || !tr.rows) return "";
@@ -1320,6 +1343,7 @@ function traceHtml(tr) {
 function backHtml(t) {
   const row = (lab, html) => `<div class="row"><span class="lab">${lab}</span><div>${html}</div></div>`;
   return `
+          ${t.think ? row("思路", md(t.think)) : ""}
           ${t.first ? row("第一步", `<div class="first">${md(t.first)}</div>`) : ""}
           ${t.trace ? row("追踪", traceHtml(t.trace)) : ""}
           ${t.output != null ? row("输出", `<pre class="code out-box"><code>${esc(t.output)}</code></pre>${t.input ? `<div class="src">输入：${esc(t.input)}</div>` : ""}`) : ""}
@@ -1362,7 +1386,7 @@ function typesHtml(d) {
   ${doOn ? `<p class="note do-tip">做完模式：在 GoodNotes 里写完整过程（可以点「计时」），写完再点「对照答案」。不用打 ✓：没做出点 ✗，看了提示才做出点「提示」。</p>` : ""}<div class="cards ${cover ? "cover-on" : ""}${doOn ? " do-on" : ""}" data-cover="coverIdea">${show.length ? show.map(t => {
     const i = types.indexOf(t) + 1, k = key(t);
     return `<article class="tcard panel" data-key="${k}">
-      <div class="tc-head"><span class="tc-no">题型 ${i}</span>${t.kind ? `<span class="badge-k">${esc(t.kind)}</span>` : ""}<span class="tc-name">${md(t.name)}</span>${t.level ? `<span class="badge-t lv-${t.level === "期末" ? "f" : "u"}">${esc(t.level)}</span>` : ""}${t.block && d.blocks ? `<span class="badge-b">${esc((d.blocks.find(b => b.id === t.block) || {}).name || "")}</span>` : ""}${t.tag === "拓" ? `<span class="badge-t yan">拓</span>` : ""}${thBadge(t)}</div>
+      <div class="tc-head"><span class="tc-no">题型 ${i}</span>${t.kind ? `<span class="badge-k">${esc(t.kind)}</span>` : ""}<span class="tc-name">${nameHtml(t.name)}</span>${t.level ? `<span class="badge-t lv-${t.level === "期末" ? "f" : "u"}">${esc(t.level)}</span>` : ""}${t.block && d.blocks ? `<span class="badge-b">${esc((d.blocks.find(b => b.id === t.block) || {}).name || "")}</span>` : ""}${t.tag === "拓" ? `<span class="badge-t yan">拓</span>` : ""}${thBadge(t)}</div>
       <div class="tc-body">
         <div class="row sig"><span class="lab">看到</span><div>${md(t.signal)}</div></div>
         <div class="row"><span class="lab">例题</span><div>${md(t.example.q)}<div class="src">${esc(t.example.src)}</div></div></div>
@@ -1755,14 +1779,14 @@ function finishSample() {
 
 /* --- 搜索：知识点、题型、易错点、混合题、要点 --- */
 let sIdx = null;
-function plain(s) { return String(s || "").replace(/\$+/g, " ").replace(/\\[a-zA-Z]+/g, " ").replace(/[{}^_]/g, "").replace(/\*\*/g, ""); }
+function plain(s) { return unmark(s).replace(/\$+/g, " ").replace(/\\[a-zA-Z]+/g, " ").replace(/[{}^_]/g, "").replace(/\*\*/g, ""); }
 function buildIndex() {
   if (sIdx) return sIdx;
   sIdx = allItems(true).map(it => {
     const o = it.obj; let f = [];
     if (it.kind === "pt") f = [o.name, o.body, ...(o.notes || []), o.quiz, o.kind];
     else if (it.kind === "rel") f = [o.q, o.a];
-    else if (it.kind === "type") f = [o.name, o.signal, o.example.q, o.example.src, o.idea && o.idea.key, ...((o.idea && o.idea.how) || []), ...(((o.idea && o.idea.refs) || []).map(r => r.src + " " + r.text)), o.first, ...(o.steps || []), o.pitfall, o.practice, o.output, o.kind];
+    else if (it.kind === "type") f = [o.name, o.signal, o.example.q, o.example.src, o.idea && o.idea.key, ...((o.idea && o.idea.how) || []), ...(((o.idea && o.idea.refs) || []).map(r => r.src + " " + r.text)), o.think, o.first, ...(o.steps || []), o.pitfall, o.practice, o.output, o.kind];
     else if (it.kind === "pit") f = [o.wrong, o.test, o.ans, o.why, o.right, o.link];
     else f = [o.q, o.hint, o.ans, o.src];
     f.push(noteOf(it.key));
