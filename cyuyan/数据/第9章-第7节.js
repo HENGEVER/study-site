@@ -16,20 +16,19 @@
     chapter: 9,
     title: "多级指针",
     pages: "教材 p257–263",
-    sources: ["老师 PPT 第09章 p121–143（PPT 9.6 节）", "教材 9.7 p257–263（例9-36～9-42、表9-1、表9-2）", "教材 习题 编程7 p273", "辅导 习题解答 第9章 选择题9、14、35、39，读程序8、11 p134–147"],
+    sources: ["教材 9.7 p257–263（例9-36～9-42、表9-1、表9-2）", "教材 习题 编程7 p273", "辅导 习题解答 第9章 选择题9、14、35、39，读程序8、11 p134–147"],
     updated: "2026-12-07",
-    exam: R`总纲：二级指针、main 参数 4 套卷没考，属于“偶尔”；但 ‹int (*p)[3]› 和 ‹int *p[3]› 的区别是 PPT 第 126–127 张标红，选择题爱考（辅导 选择题14 ‹char *ps[2]› 是什么）。字符串指针数组（星期名、国名排序）常出现在读程序里。`,
+    exam: R`总纲：二级指针、main 参数 4 套卷没考，属于“偶尔”；但 ‹int (*p)[3]› 和 ‹int *p[3]› 的区别是老师标红，选择题爱考（辅导 选择题14 ‹char *ps[2]› 是什么）。字符串指针数组（星期名、国名排序）常出现在读程序里。`,
     teacher: {
-      ppt: "PPT 第 121–143 页（PPT 的 9.6 节）",
       items: [
-        { t: R`指针数组说明的一般形式：^^类型说明符 *数组名[数组长度]^^（红线）`, p: "PPT p122", go: "p1" },
-        { t: R`例9-36 说明：^^*pa[i] 表示 i 行 0 列元素值^^；^^pc[i] 表示 0 行 i 列的值^^；^^*(pc+i) 表示 0 行 i 列的值^^`, p: "PPT p124", go: "p2" },
-        { t: R`参考知识：^^*(行指针)^^ 等于 ^^列指针^^，如 ^^*(pa+i)^^；^^&(列指针)^^ 等于 ^^行指针^^；*(列指针) 等于元素值，如 ^^*(pc+i)^^（PPT 原文用 == 表示“等于”）`, p: "PPT p125", go: "p2" },
-        { t: R`^^注意：^^指针数组和二维数组指针变量都能表示二维数组，但意义不同；^^在一般形式中“*指针数组名”两边不能有括号^^`, p: "PPT p126", go: "p3" },
-        { t: R`^^int *pc[3];^^ 表示 ^^pc^^ ^^是一个指针数组^^；^^注意：^^name[0]、name[1]… 中存放的是字符串首地址，而并非具体字符串`, p: "PPT p127", go: "p4" },
-        { t: R`^^如果一个指针变量存放的又是另一个指针变量的地址，则称这个指针变量为指向指针的指针变量。^^直接指向叫^^单级间址^^，通过指向指针的指针访问叫^^二级间址^^`, p: "PPT p133", go: "p5" },
-        { t: R`main 的函数头：^^main (argc,argv)^^，加上形参说明写成 ^^main (int argc,char *argv[])^^`, p: "PPT p138", go: "p7" },
-        { t: R`命令行：^^可执行文件名 参数 参数……;^^；例9-42 每循环^^一次 argc 值减 1^^`, p: "PPT p139、p143", go: "p7" }
+        { t: R`指针数组说明的一般形式：^^类型说明符 *数组名[数组长度]^^（红线）`, go: "p1" },
+        { t: R`例9-36 说明：^^*pa[i] 表示 i 行 0 列元素值^^；^^pc[i] 表示 0 行 i 列的值^^；^^*(pc+i) 表示 0 行 i 列的值^^`, go: "p2" },
+        { t: R`参考知识：^^*(行指针)^^ 等于 ^^列指针^^，如 ^^*(pa+i)^^；^^&(列指针)^^ 等于 ^^行指针^^；*(列指针) 等于元素值，如 ^^*(pc+i)^^（老师原文用 == 表示“等于”）`, go: "p2" },
+        { t: R`^^注意：^^指针数组和二维数组指针变量都能表示二维数组，但意义不同；^^在一般形式中“*指针数组名”两边不能有括号^^`, go: "p3" },
+        { t: R`^^int *pc[3];^^ 表示 ^^pc^^ ^^是一个指针数组^^；^^注意：^^name[0]、name[1]… 中存放的是字符串首地址，而并非具体字符串`, go: "p4" },
+        { t: R`^^如果一个指针变量存放的又是另一个指针变量的地址，则称这个指针变量为指向指针的指针变量。^^直接指向叫^^单级间址^^，通过指向指针的指针访问叫^^二级间址^^`, go: "p5" },
+        { t: R`main 的函数头：^^main (argc,argv)^^，加上形参说明写成 ^^main (int argc,char *argv[])^^`, go: "p7" },
+        { t: R`命令行：^^可执行文件名 参数 参数……;^^；例9-42 每循环^^一次 argc 值减 1^^`, go: "p7" }
       ]
     },
 
@@ -60,25 +59,25 @@
         group: "一、指针数组",
         items: [
           {
-            id: "p1", th: "PPT p122", kind: "定义", name: "指针数组的定义", page: "教材 p257",
+            id: "p1", th: true, kind: "定义", name: "指针数组的定义", page: "教材 p257",
             body: R`元素值都是指针的数组叫指针数组，是一组有序的指针，所有元素指向相同的数据类型。一般形式：^^类型说明符 *数组名[数组长度]^^，类型说明符是==元素所指变量的类型==。‹int *pa[3];› 表示 pa 有 3 个元素，每个元素都是指向 int 的指针。`,
             notes: [],
             quiz: R`‹char *p[10];› 有几个元素？每个元素是什么？`
           },
           {
-            id: "p2", th: "PPT p123–125", kind: "方法", name: "用指针数组指向二维数组的各行", page: "教材 p257–258",
+            id: "p2", th: true, kind: "方法", name: "用指针数组指向二维数组的各行", page: "教材 p257–258",
             body: R`‹int a[3][3]; int *pa[3]={a[0],a[1],a[2]};› 让每个元素指向一行的首元素。于是 ^^*pa[i] 表示 i 行 0 列元素值^^，‹pa[i][j]› 就是 a[i][j]。对比列指针 ‹int *pc=a[0];›：^^pc[i]、*(pc+i) 表示 0 行 i 列的值^^；行指针 ‹int (*pr)[3]=a;› 每加 1 移一行，‹pr[i][j]› 也是 a[i][j]。`,
             notes: [R`表9-1、9-2：行地址 a、a+i、&a[i]；列地址 a[i]、a[i]+j、&a[i][j]、*a、*(a+i)、*(a+i)+j；行地址赋给行指针，列地址赋给列指针（教材 p258）`],
             quiz: R`‹int *pa[3]={a[0],a[1],a[2]};› 中 ‹*pa[1]› 是哪个元素？`
           },
           {
-            id: "p3", th: "PPT p126–127", kind: "结论", name: "指针数组和行指针的区别", page: "教材 p258",
+            id: "p3", th: true, kind: "结论", name: "指针数组和行指针的区别", page: "教材 p258",
             body: R`两者都能表示二维数组，但意义不同：==行指针 ‹int (*pr)[3];› 是一个变量==，指向含 3 个元素的一维数组，括号不能少；==指针数组 ‹int *pc[3];› 是 3 个指针==，pc[0]、pc[1]、pc[2] 都是指针变量，^^“*指针数组名”两边不能有括号^^。判断方法：名字先和 [] 结合就是数组，先和 * 结合（被括号括住）就是指针。`,
             notes: [],
             quiz: R`‹int (*p)[3];› 和 ‹int *p[3];› 各占多少个指针的空间？`
           },
           {
-            id: "p4", th: "PPT p127–131", kind: "方法", name: "字符串指针数组", page: "教材 p258–260",
+            id: "p4", th: true, kind: "方法", name: "字符串指针数组", page: "教材 p258–260",
             body: R`指针数组常用来表示一组字符串：‹char *name[]={"Illegal day","Monday",…};›，==name[0]、name[1]… 里存的是字符串首地址，并非字符串本身==。它也能作函数参数：‹char *day_name(char *name[],int n)›。排序一组字符串时（例9-38），用 ‹strcmp(name[k],name[j])› 比较，需要交换时==只交换 name[i]、name[k] 两个地址==，不搬动字符串，比二维字符数组 + strcpy（例7-22）快，也不受各串长度不同的影响。`,
             notes: [R`例9-39 用 qsort、bsearch 对二维字符数组排序和查找，是参考内容`],
             quiz: R`例9-38 排序后，内存里 "CHINA" 这几个字符搬动了吗？`
@@ -89,7 +88,7 @@
         group: "二、指向指针的指针",
         items: [
           {
-            id: "p5", th: "PPT p133–135", kind: "定义", name: "二级指针 char **p", page: "教材 p261",
+            id: "p5", th: true, kind: "定义", name: "二级指针 char **p", page: "教材 p261",
             body: R`^^如果一个指针变量存放的又是另一个指针变量的地址，则称这个指针变量为指向指针的指针变量^^。指针直接指向变量叫^^单级间址^^，通过指向指针的指针访问变量叫^^二级间址^^。定义 ‹char **p;›，相当于 ‹*(*p)›：p 指向一个字符指针，‹*p› 是那个字符指针，‹**p› 是字符。指针数组名 name 就是“指向指针的指针”：‹name+i› 是 name[i] 的地址，可以 ‹p=name+i;›。`,
             notes: [R`‹p=name+2;› 后 ‹printf("%s",*p);› 输出 name[2] 指的字符串；用 %o 输出 *p 则是一个地址（教材 p261–262）`],
             quiz: R`‹char *name[]={"BASIC","C"}, **p=name;› 中 ‹*p›、‹**p› 各是什么？`
@@ -106,7 +105,7 @@
         group: "三、main 函数的参数",
         items: [
           {
-            id: "p7", th: "PPT p138–143", kind: "规则", name: "argc 和 argv", page: "教材 p262–263",
+            id: "p7", th: true, kind: "规则", name: "argc 和 argv", page: "教材 p262–263",
             body: R`main 最多两个参数，习惯写成 ^^main (int argc,char *argv[])^^：argc 是==命令行参数个数（文件名本身也算一个）==，argv 是字符串指针数组，各元素指向命令行上的各个字符串，argv[0] 是文件名。参数值由操作系统在运行时从命令行传入，形式 ^^可执行文件名 参数 参数……^^。例9-42：‹while(argc-->1) printf("%s\n",*++argv);› 每循环^^一次 argc 值减 1^^，先 ++ 再取，所以从 argv[1] 开始输出，文件名不输出。`,
             notes: [],
             quiz: R`命令行 ‹E24 BASIC FoxPro FORTRAN› 时 argv[2] 是什么？`
@@ -117,7 +116,7 @@
 
     types: [
       {
-        id: "t1", th: "PPT p123–124", kind: "读程序", level: "期末", output: "3,1,1\n5,4,5\n7,7,9\n1,1,1\n4,2,2\n7,3,3\n1,2,3\n4,5,6\n7,8,9\n", name: "指针数组、行指针、列指针（例9-36）",
+        id: "t1", th: true, kind: "读程序", level: "期末", output: "3,1,1\n5,4,5\n7,7,9\n1,1,1\n4,2,2\n7,3,3\n1,2,3\n4,5,6\n7,8,9\n", name: "指针数组、行指针、列指针（例9-36）",
         signal: R`同一个程序里有 ‹int *pa[3]›、‹int (*pr)[3]›、‹int *pc›，分别输出`,
         example: {
           q: R`写出程序的输出：
@@ -152,7 +151,7 @@ int main(void)
         practice: "教材 例9-36（p257–258）"
       },
       {
-        id: "t2", th: "PPT p128", kind: "读程序", input: "5\n", output: "input Day No:Day No: 5->Friday\n", name: "指针数组作函数参数（例9-37）",
+        id: "t2", th: true, kind: "读程序", input: "5\n", output: "input Day No:Day No: 5->Friday\n", name: "指针数组作函数参数（例9-37）",
         signal: R`实参是 ‹char *name[]›，形参 ‹char *name[]›，函数里 ‹*name›、‹*(name+n)›`,
         example: {
           q: R`输入 ‹5›，写出输出：
@@ -191,7 +190,7 @@ int main(void)
         practice: "教材 例9-37（p259）"
       },
       {
-        id: "t3", th: "PPT p129–131", kind: "读程序", level: "期末", output: "AMERICA\nAUSTRALIA\nCHINA\nFRANCE\nGERMAN\n", name: "用指针数组给国名排序（例9-38）",
+        id: "t3", th: true, kind: "读程序", level: "期末", output: "AMERICA\nAUSTRALIA\nCHINA\nFRANCE\nGERMAN\n", name: "用指针数组给国名排序（例9-38）",
         signal: R`‹strcmp(name[k],name[j])>0› 找最小，交换的是 ‹name[i]›、‹name[k]› 两个指针`,
         example: {
           q: R`写出程序的输出：
@@ -236,7 +235,7 @@ int main(void)
         practice: "教材 例9-38（p259–260）；对照 例7-22"
       },
       {
-        id: "t4", th: "PPT p136–137", kind: "读程序", output: "Follow me\nF\nBASIC\nB\nGreat Wall\nG\nFORTRAN\nF\nComputer designed\nC\n1\t3\t5\t7\t9\t", name: "二级指针取字符串和整数（例9-40、9-41）",
+        id: "t4", th: true, kind: "读程序", output: "Follow me\nF\nBASIC\nB\nGreat Wall\nG\nFORTRAN\nF\nComputer designed\nC\n1\t3\t5\t7\t9\t", name: "二级指针取字符串和整数（例9-40、9-41）",
         signal: R`‹char **p; p=name+i; printf("%s",*p); printf("%c",*(*p));›，或 ‹int **p=num; printf("%d",*(*p));›`,
         example: {
           q: R`写出程序的输出：
@@ -272,7 +271,7 @@ int main(void)
         practice: "教材 例9-40、9-41（p262）；辅导 读程序11（p143 起）"
       },
       {
-        id: "t5", th: "PPT p142–143", kind: "读程序", nocheck: "要从命令行传参数，自动检查不了", output: "BASIC\nFoxPro\nFORTRAN\n", name: "显示命令行参数（例9-42）",
+        id: "t5", th: true, kind: "读程序", nocheck: "要从命令行传参数，自动检查不了", output: "BASIC\nFoxPro\nFORTRAN\n", name: "显示命令行参数（例9-42）",
         signal: R`‹int main(int argc, char *argv[])›，‹while(argc-->1) printf("%s\n",*++argv);›`,
         example: {
           q: R`可执行文件名为 E24，命令行输入 ‹E24 BASIC FoxPro FORTRAN›，写出输出：
@@ -330,7 +329,7 @@ int main(void)
         practice: "辅导 读程序8（p143）"
       },
       {
-        id: "t7", th: "PPT p126–127", kind: "辨析", level: "期末", nocheck: "判断题", name: "指针数组的说法（选择题9、14、35、39）",
+        id: "t7", th: true, kind: "辨析", level: "期末", nocheck: "判断题", name: "指针数组的说法（选择题9、14、35、39）",
         signal: R`选项问 ‹char *ps[2]› 是指针变量还是指针数组、‹ps[1][2]› 的值、‹sizeof› 等`,
         example: { q: R`判断下列说法是否正确。`, src: "辅导 习题解答 第9章 选择题9、14、35、39 p134–138；教材 习题 选择题9、14 p269–270" },
         idea: {

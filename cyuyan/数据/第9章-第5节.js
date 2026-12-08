@@ -17,16 +17,15 @@ gets 在 C11 已删除，gcc -std=c17 下用 scanf("%s") 代替（输入不含�
     chapter: 9,
     title: "指针与字符串",
     pages: "教材 p249–254",
-    sources: ["老师 PPT 第09章 p90–108（PPT 9.4 节）", "教材 9.5 p249–254（例9-25～9-32）", "教材 习题 编程4、11 p273", "辅导 习题解答 第9章 选择题2、5、13、15、16、19、24、28、44，读程序4、12、15 p134–147", "辅导 实验9 改错(1)(3)、填空(3)(4)、编程(2) p64–68"],
+    sources: ["教材 9.5 p249–254（例9-25～9-32）", "教材 习题 编程4、11 p273", "辅导 习题解答 第9章 选择题2、5、13、15、16、19、24、28、44，读程序4、12、15 p134–147", "辅导 实验9 改错(1)(3)、填空(3)(4)、编程(2) p64–68"],
     updated: "2026-12-07",
     exam: R`总纲：字符指针处理字符串 4 套卷都考（3 套是读程序）——交换相邻字符、字符串连接、提取数字字符、求长度 ‹p-s›（2014 期末 选择25 就是 ‹fun("goodbye")› 返回 7）。2022 程序填空考子串计数（‹r=t›、‹*r=='\0'›）。选择题常问哪种字符串赋值错误（‹char a[10]; a="OK";›）。`,
     teacher: {
-      ppt: "PPT 第 90–108 页（PPT 的 9.4 节）",
       items: [
-        { t: R`字符串可以初始化给字符数组；^^字符串也可以赋给字符指针^^（即字符指针指向字符串）`, p: "PPT p91", go: "p1" },
-        { t: R`^^1、用字符数组存放一个字符串，然后输出该字符串^^；^^2、用字符串指针指向一个字符串^^`, p: "PPT p92–93", go: "p1" },
-        { t: R`^^说明：^^cpystr 一是复制，二是判断复制的字符是否为 '\0'；pa 和 pss、pb 和 pds 指向同一字符串`, p: "PPT p100", go: "p3" },
-        { t: R`^^说明：^^可变与不可变的本质在于字符串常量与数组名首地址的不可变性、字符数组元素的变量特性；^^注意：^^‹cp=cstr;› 后原字符串常量再也引用不到`, p: "PPT p108", go: "p5" }
+        { t: R`字符串可以初始化给字符数组；^^字符串也可以赋给字符指针^^（即字符指针指向字符串）`, go: "p1" },
+        { t: R`^^1、用字符数组存放一个字符串，然后输出该字符串^^；^^2、用字符串指针指向一个字符串^^`, go: "p1" },
+        { t: R`^^说明：^^cpystr 一是复制，二是判断复制的字符是否为 '\0'；pa 和 pss、pb 和 pds 指向同一字符串`, go: "p3" },
+        { t: R`^^说明：^^可变与不可变的本质在于字符串常量与数组名首地址的不可变性、字符数组元素的变量特性；^^注意：^^‹cp=cstr;› 后原字符串常量再也引用不到`, go: "p5" }
       ]
     },
 
@@ -57,7 +56,7 @@ gets 在 C11 已删除，gcc -std=c17 下用 scanf("%s") 代替（输入不含�
         group: "一、字符串的两种表示",
         items: [
           {
-            id: "p1", th: "PPT p91–94", kind: "定义", name: "字符数组和字符指针", page: "教材 p249–250",
+            id: "p1", th: true, kind: "定义", name: "字符数组和字符指针", page: "教材 p249–250",
             body: R`① ^^用字符数组存放一个字符串^^：‹char string[]="I love China!";›，数组大小是字符数加 1（这里 14）。② ^^用字符串指针指向一个字符串^^：‹char *string="I love China!";›，==只是把字符串首字符的地址赋给指针==，绝不是把整个字符串放进指针。‹char *ps="C Language";› 等效于 ‹char *ps; ps="C Language";›。字符串指针和指向字符变量的指针定义一样，只是赋的值不同：‹char c,*p=&c;› 指向一个字符变量。`,
             notes: [R`字符串指针 ps 加 n 后指向第 n+1 个字符，‹printf("%s",ps)› 从这里输出到 '\0'（例9-27 输出 book）`],
             quiz: R`‹char *s="abc";› 中，s 里放的是什么？占几个字节（按教材）？`
@@ -69,7 +68,7 @@ gets 在 C11 已删除，gcc -std=c17 下用 scanf("%s") 代替（输入不含�
             quiz: R`‹while(*p) p++;› 结束时 *p 是什么？`
           },
           {
-            id: "p3", th: "PPT p99–102", kind: "方法", name: "字符指针作函数参数", page: "教材 p251–252",
+            id: "p3", th: true, kind: "方法", name: "字符指针作函数参数", page: "教材 p251–252",
             body: R`把字符数组名或字符指针传给 ‹char *› 形参，函数里就能读写主调函数的字符串。复制函数 ‹cpystr(char *pds,char *pss)› 的三种写法越来越短：① ‹while((*pds=*pss)!='\0'){pds++;pss++;}›；② ‹while((*pds++=*pss++)!='\0');›；③ ‹while(*pds++=*pss++);›——==先赋值，再判断赋的值是不是 0==，所以 '\0' 也被复制。`,
             notes: [R`printf 的格式串也可以是字符指针：‹char *PF="%d,%d\n"; printf(PF,a,b);›（例9-29）`],
             quiz: R`‹while(*pds++=*pss++);› 的循环体是什么？什么时候结束？`
@@ -86,7 +85,7 @@ gets 在 C11 已删除，gcc -std=c17 下用 scanf("%s") 代替（输入不含�
             quiz: R`‹char a[10]; a="OK";› 和 ‹char *a; a="OK";› 哪个对？`
           },
           {
-            id: "p5", th: "PPT p105–108", kind: "结论", name: "可变与不可变", page: "教材 p253–254",
+            id: "p5", th: true, kind: "结论", name: "可变与不可变", page: "教材 p253–254",
             body: R`==字符指针的值（指向）可以改==，==字符数组名是固定地址，不能改==；==字符数组的元素可以改==，!!字符指针指向的字符串常量内容不能改!!。例9-32：‹char *cp="I love China!";› 后 ‹cp[7]='c';› 不合法，‹cp=cp+7;› 合法；‹cp=cstr;› 让 cp 指向数组后，‹cp[7]='c';› 就合法了。读取 ‹cp[7]›、‹*(cp+7)› 总是可以的。`,
             notes: [R`‹cp=cstr;› 之后原来那个字符串常量还在内存里，但没有指针指向它，再也引用不到（教材 p253）`],
             quiz: R`‹char *p="abc";› 能不能写 ‹p++;›？能不能写 ‹*p='x';›？`
@@ -97,7 +96,7 @@ gets 在 C11 已删除，gcc -std=c17 下用 scanf("%s") 代替（输入不含�
 
     types: [
       {
-        id: "t1", th: "PPT p92–95", kind: "读程序", level: "期末", output: "I love China!\nI love China!\n14\nbook\n", name: "两种表示和 ps+n（例9-25～9-27）",
+        id: "t1", th: true, kind: "读程序", level: "期末", output: "I love China!\nI love China!\n14\nbook\n", name: "两种表示和 ps+n（例9-25～9-27）",
         signal: R`‹char *ps="…"; ps=ps+n; printf("%s",ps);›`,
         example: {
           q: R`写出程序的输出：
@@ -129,7 +128,7 @@ int main(void)
         practice: "教材 例9-25～9-27（p250）；辅导 选择题5（p134）"
       },
       {
-        id: "t2", th: "PPT p96", kind: "读程序", input: "book\n", output: "input a string:\nThere is a 'k' in the string.\n", name: "查找字符串里有没有 k（例9-28）",
+        id: "t2", th: true, kind: "读程序", input: "book\n", output: "input a string:\nThere is a 'k' in the string.\n", name: "查找字符串里有没有 k（例9-28）",
         signal: R`循环找某个字符，找到就 break；循环后用 ‹ps[i]=='\0'› 判断没找到`,
         example: {
           q: R`输入 ‹book›，写出输出：
@@ -159,7 +158,7 @@ int main(void)
         practice: "教材 例9-28（p251）"
       },
       {
-        id: "t3", th: "PPT p99–102", kind: "填空", level: "期末", output: "string a=CHINA\nstring b=CHINA\n", name: "不用 strcpy 复制字符串（例9-30、9-31）",
+        id: "t3", th: true, kind: "填空", level: "期末", output: "string a=CHINA\nstring b=CHINA\n", name: "不用 strcpy 复制字符串（例9-30、9-31）",
         signal: R`形参是两个字符指针，要求不能用 strcpy`,
         example: {
           q: R`补全 cpystr：
@@ -196,7 +195,7 @@ int main(void)
         practice: "教材 例9-30、9-31（p251–252）；辅导 读程序15（p143 起）"
       },
       {
-        id: "t4", th: "PPT p107–108", kind: "读程序", output: "China!\nC C\nI love China!!\n", name: "可变与不可变（例9-32）",
+        id: "t4", th: true, kind: "读程序", output: "China!\nC C\nI love China!!\n", name: "可变与不可变（例9-32）",
         signal: R`同一个程序里字符指针先指向字符串常量、后指向字符数组，问哪些赋值合法`,
         example: {
           q: R`教材程序第 3 行 ‹cp[7]='c';› 不合法，已删去。写出输出：
