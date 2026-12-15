@@ -4,14 +4,15 @@
 科目: 线性代数
 写入者: 线性代数科目项目
 创建日期: 2026-11-12
-更新日期: 2026-11-12
+更新日期: 2026-12-15
 状态: 完成
 
 页码一律是印刷页。教材 = 学校教材《线性代数》（第2版）第1章 1.6 节 p41–47（2026-11-12 由恆的扫描件逐页转写，
-转换稿在 知识库/线性代数/教材/01-第1章矩阵和线性方程组/1.6-分块矩阵.md）；30讲 = 张宇《考研数学基础30讲·线性代数分册》；
-9讲 = 张宇《线性代数9讲》；李永乐 = 李永乐《线性代数辅导讲义》；1000题 = 张宇1000题（数学一）；
-课堂例题 = 老师课件第 8 讲「分块矩阵」（命题1–3、例1–7）。
-教材、30讲 的页码标记在每页开头；9讲、李永乐、1000题 的页码标记在每页末尾（xiandai/说明.md「页码」）。
+转换稿在 知识库/线性代数/教材/01-第1章矩阵和线性方程组/1.6-分块矩阵.md）；李永乐讲义 = 李永乐《线性代数辅导讲义》（提高版）；
+严选题 = 李永乐《复习全书·基础篇·线性代数基础严选题》；课堂例题 = 老师课件第 8 讲「分块矩阵」（命题1–3、例1–7）。
+2026-12-15 改：张宇的书不再用（项目指令 2026-11-25），题型分类和补充改用李永乐讲义、严选题；补题型「分块对角矩阵求 A^n」和「研 · 分块乘法求行列式」。
+个别例题原出自张宇书（题型 10、11 的例题），保留题目和出处，练习改指向李永乐。
+李永乐讲义页码 = 转换稿页尾标记减 1（纸质书页码）；严选题页码按转换稿页尾标记。
 题型按教材在前、考研书在后排，教材没有的标「研」。所有数字答案已用代码（sympy）验算。
 */
 (function () {
@@ -21,7 +22,7 @@
     chapter: 1,
     title: "分块矩阵",
     pages: "教材 p41–47",
-    sources: ["教材 1.6 p41–47（例1.32–1.36、定理1.10、练习题1.6）", "老师课件 第8讲（命题1–3、例1–7）", "30讲 第2讲 ★★★(9) 分块矩阵 p53–54、「简单分块矩阵的逆」p66–69（例2.15–2.16）、例2.10（p62）；第1讲 拉普拉斯展开式 p23", "9讲 第3讲 五「分块矩阵」p34–37（例3.18）；第4讲 秩的公式⑧（p42，证明 p46）、例4.4（p44–45）", "李永乐 第2章 分块矩阵 p33、例2.24（p56）", "1000题基础篇 第2章 第6、7题（p48）；强化篇 第3章 第8题（p138）、第4章 第4、6题（p139）"],
+    sources: ["教材 1.6 p41–47（例1.32–1.36、定理1.10、练习题1.6）", "老师课件 第8讲（命题1–3、例1–7）", "李永乐讲义 第2章 分块矩阵 p32–33、例2.22（p54）、例2.24–2.26（p55–57）、例2.30（p60）、练习题严选 提示（p64）", "严选题 第2章 例19（p15）、自测练习 第19题（p20）、第28题（p22）"],
     updated: "2026-11-12",
 
     framework: {
@@ -48,9 +49,9 @@
       ],
       keys: [
         { q: R`两个分块矩阵什么时候能相乘？乘的时候要注意什么？`, a: R`左边矩阵==列的分法==要和右边矩阵==行的分法==一致，这样每个 $P_{ik}Q_{kj}$ 都能乘；乘时把子块当元素，==左边的块始终在左边==（教材 1.6.3 p42–43）。` },
-        { q: R`分块对角、副对角矩阵的逆是什么？`, a: R`$\begin{pmatrix}A&O\\O&B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&O\\O&B^{-1}\end{pmatrix}$；$\begin{pmatrix}O&A\\B&O\end{pmatrix}^{-1}=\begin{pmatrix}O&B^{-1}\\A^{-1}&O\end{pmatrix}$，副对角要==交换位置==（教材 p43；30讲 第2讲 p66）。` },
-        { q: R`分块三角矩阵的行列式是什么？副对角呢？`, a: R`$\begin{vmatrix}A&O\\C&B\end{vmatrix}=\begin{vmatrix}A&D\\O&B\end{vmatrix}=|A||B|$（定理1.10 p45）；$A$ 为 $m$ 阶、$B$ 为 $n$ 阶时 $\begin{vmatrix}O&A\\B&O\end{vmatrix}=(-1)^{mn}|A||B|$（例1.35 p46；30讲 第1讲 p23）。` },
-        { q: R`按列分块有什么用？`, a: R`$AB=A(\beta_1,\cdots,\beta_k)=(A\beta_1,\cdots,A\beta_k)$：$AB=O$ 就是 ==$B$ 的每一列都是 $Ax=0$ 的解==；$Ax=x_1\alpha_1+\cdots+x_n\alpha_n$ 把方程组写成列的组合（教材 p44；9讲 第3讲 p36）。` },
+        { q: R`分块对角、副对角矩阵的逆是什么？`, a: R`$\begin{pmatrix}A&O\\O&B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&O\\O&B^{-1}\end{pmatrix}$；$\begin{pmatrix}O&A\\B&O\end{pmatrix}^{-1}=\begin{pmatrix}O&B^{-1}\\A^{-1}&O\end{pmatrix}$，副对角要==交换位置==（教材 p43；李永乐讲义 第2章 p33）。` },
+        { q: R`分块三角矩阵的行列式是什么？副对角呢？`, a: R`$\begin{vmatrix}A&O\\C&B\end{vmatrix}=\begin{vmatrix}A&D\\O&B\end{vmatrix}=|A||B|$（定理1.10 p45）；$A$ 为 $m$ 阶、$B$ 为 $n$ 阶时 $\begin{vmatrix}O&A\\B&O\end{vmatrix}=(-1)^{mn}|A||B|$（例1.35 p46）。` },
+        { q: R`按列分块有什么用？`, a: R`$AB=A(\beta_1,\cdots,\beta_k)=(A\beta_1,\cdots,A\beta_k)$：$AB=O$ 就是 ==$B$ 的每一列都是 $Ax=0$ 的解==；$Ax=x_1\alpha_1+\cdots+x_n\alpha_n$ 把方程组写成列的组合（教材 p44；李永乐讲义 第2章 p33）。` },
         { q: R`分块初等变换能用来做什么？`, a: R`和普通初等变换一样不改变秩，用来把 $\begin{pmatrix}A&O\\O&B\end{pmatrix}$ 一类矩阵变形，==证明秩的等式和不等式==，例如 $A^2=A\Leftrightarrow r(A)+r(E-A)=n$（例1.36 p46）。` }
       ]
     },
@@ -90,9 +91,9 @@
             body: R`$A=(P_{ij})_{r\times s}$，$B=(Q_{ij})_{s\times t}$，则 $AB=(R_{ij})_{r\times t}$，==$R_{ij}=P_{i1}Q_{1j}+P_{i2}Q_{2j}+\cdots+P_{is}Q_{sj}$==。要求 ==$A$ 的列分法与 $B$ 的行分法一致==，使每个 $P_{ik}Q_{kj}$ 都能乘。`,
             notes: [
               R`两层要求：$A$ 的块列数 = $B$ 的块行数；而且 $P_{ik}$ 的列数 = $Q_{kj}$ 的行数（p42）`,
-              R`==子块相乘时 $A$ 的块在左，$B$ 的块在右==，不能写成 $Q_{kj}P_{ik}$，因为矩阵乘法不交换（p43；30讲 第2讲 p54）`,
-              R`$2\times2$ 型最常用：$\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}X&Y\\Z&W\end{pmatrix}=\begin{pmatrix}AX+BZ&AY+BW\\CX+DZ&CY+DW\end{pmatrix}$（30讲 第2讲 p54）`,
-              R`分块对角矩阵的幂：$\begin{pmatrix}A&O\\O&B\end{pmatrix}^n=\begin{pmatrix}A^n&O\\O&B^n\end{pmatrix}$（30讲 第2讲 p54；李永乐 第2章 p33）`
+              R`==子块相乘时 $A$ 的块在左，$B$ 的块在右==，不能写成 $Q_{kj}P_{ik}$，因为矩阵乘法不交换（p43）`,
+              R`$2\times2$ 型最常用：$\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}X&Y\\Z&W\end{pmatrix}=\begin{pmatrix}AX+BZ&AY+BW\\CX+DZ&CY+DW\end{pmatrix}$（李永乐讲义 第2章 p32）`,
+              R`分块对角矩阵的幂：$\begin{pmatrix}A&O\\O&B\end{pmatrix}^n=\begin{pmatrix}A^n&O\\O&B^n\end{pmatrix}$（李永乐讲义 第2章 p33、例2.22 p54）`
             ],
             quiz: R`$\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}X\\Z\end{pmatrix}$ 的上面一块是什么？写成 $XA+ZB$ 对吗？`
           },
@@ -101,8 +102,8 @@
             body: R`$A$ 按行分块成 $\alpha_1,\cdots,\alpha_m$，$B$ 按列分块成 $\beta_1,\cdots,\beta_k$：$AB$ 的 $(i,j)$ 元就是 $\alpha_i\beta_j$；==$AB=A(\beta_1,\cdots,\beta_k)=(A\beta_1,\cdots,A\beta_k)$==，==$AB=\begin{pmatrix}\alpha_1\\\vdots\\\alpha_m\end{pmatrix}B=\begin{pmatrix}\alpha_1B\\\vdots\\\alpha_mB\end{pmatrix}$==。`,
             notes: [
               R`$A$ 按列分块成 $\alpha_1,\cdots,\alpha_n$：==$Ax=x_1\alpha_1+\cdots+x_n\alpha_n$==，方程组 $Ax=b$ 就是「$b$ 能不能写成 $A$ 的列的组合」（课堂例题 命题1）`,
-              R`$AB=O$ 按列看：==$A\beta_j=0$，$B$ 的每一列都是 $Ax=0$ 的解==（9讲 第3讲 p36；李永乐 第2章 p33）`,
-              R`$AB=C$：==$C$ 的列是 $A$ 的列的组合，$C$ 的行是 $B$ 的行的组合==（9讲 第3讲 p36）`
+              R`$AB=O$ 按列看：==$A\beta_j=0$，$B$ 的每一列都是 $Ax=0$ 的解==（李永乐讲义 第2章 p33）`,
+              R`$AB=C$：==$C$ 的列是 $A$ 的列的组合，$C$ 的行是 $B$ 的行的组合==（李永乐讲义 第2章 p33）`
             ],
             quiz: R`$A$ 是 $3\times3$ 矩阵，$B=(\beta_1,\beta_2,\beta_3)\neq O$ 且 $AB=O$，$|A|$ 等于多少？为什么？`
           }
@@ -122,12 +123,12 @@
             quiz: R`$\begin{pmatrix}2&0&0\\0&1&1\\0&0&1\end{pmatrix}$ 的逆矩阵右下角 $2\times2$ 块是什么？`
           },
           {
-            id: "p7", kind: "结论", name: "副对角分块矩阵的逆", page: "30讲 第2讲 p66–68",
+            id: "p7", kind: "结论", name: "副对角分块矩阵的逆", page: "教材 例1.35 p46；李永乐讲义 第2章 p33",
             body: R`$A,B$ 都可逆，则 ==$\begin{pmatrix}O&A\\B&O\end{pmatrix}^{-1}=\begin{pmatrix}O&B^{-1}\\A^{-1}&O\end{pmatrix}$==：求逆后==两块交换位置==。`,
             notes: [
-              R`推广：副对角线上 $A_1,A_2,\cdots,A_s$（从右上到左下），逆是副对角线上 $A_s^{-1},\cdots,A_2^{-1},A_1^{-1}$（从右上到左下），顺序倒过来（30讲 第2讲 p68；9讲 第3讲 p35）`,
+              R`推广：副对角线上 $A_1,A_2,\cdots,A_s$（从右上到左下），逆是副对角线上 $A_s^{-1},\cdots,A_2^{-1},A_1^{-1}$（从右上到左下），顺序倒过来（严选题 第2章 自测第28题 p22 就是这种形状）`,
               R`记法：先猜，再按块乘一遍验证 $\begin{pmatrix}O&A\\B&O\end{pmatrix}\begin{pmatrix}O&B^{-1}\\A^{-1}&O\end{pmatrix}=\begin{pmatrix}AA^{-1}&O\\O&BB^{-1}\end{pmatrix}=E$`,
-              R`注意零块的形状：$A$ 是 $m$ 阶、$B$ 是 $n$ 阶时，逆矩阵左上角的零块是 $n\times n$（30讲 第2讲 p67「注意零矩阵的形状」）`
+              R`注意零块的形状：$A$ 是 $m$ 阶、$B$ 是 $n$ 阶时，逆矩阵左上角的零块是 $n\times n$`
             ],
             quiz: R`$\begin{pmatrix}0&0&a\\0&b&0\\c&0&0\end{pmatrix}$（$abc\neq0$）的逆是什么？`
           },
@@ -142,19 +143,19 @@
             quiz: R`$\begin{vmatrix}A&B\\C&D\end{vmatrix}=|A||D|-|B||C|$ 对吗？`
           },
           {
-            id: "p9", kind: "结论", name: "副对角分块矩阵的行列式", page: "教材 p46；30讲 第1讲 p23",
+            id: "p9", kind: "结论", name: "副对角分块矩阵的行列式", page: "教材 例1.35 p46",
             body: R`$A$ 为 $m$ 阶、$B$ 为 $n$ 阶，则 ==$\begin{vmatrix}O&A\\B&O\end{vmatrix}=\begin{vmatrix}C&A\\B&O\end{vmatrix}=\begin{vmatrix}O&A\\B&C\end{vmatrix}=(-1)^{mn}|A||B|$==。`,
             notes: [
-              R`$(-1)^{mn}$ 的来历：把后 $n$ 列（或后 $n$ 行）的每一列逐列挪到最前面，每一列要跨过 $m$ 列，共对调 $mn$ 次（30讲 第1讲 p23「副对角线上元素换到主对角线上，交换的次数」）`,
+              R`$(-1)^{mn}$ 的来历：把后 $n$ 列（或后 $n$ 行）的每一列逐列挪到最前面，每一列要跨过 $m$ 列，共对调 $mn$ 次`,
               R`$m,n$ 中有一个是偶数时符号为正；==只有 $m,n$ 都是奇数时才是负号==`
             ],
             quiz: R`$A$、$B$ 都是 3 阶，$|A|=2$，$|B|=3$，$\begin{vmatrix}O&A\\B&O\end{vmatrix}=$？`
           },
           {
-            id: "p10", kind: "结论", name: "分块三角矩阵的逆", page: "教材 练习题1.6 第4题 p47；30讲 第2讲 p68–69",
+            id: "p10", kind: "结论", name: "分块三角矩阵的逆", page: "教材 练习题1.6 第4题 p47；李永乐讲义 第2章 例2.25 p56",
             body: R`$A$、$B$ 可逆，则 ==$\begin{pmatrix}A&C\\O&B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&-A^{-1}CB^{-1}\\O&B^{-1}\end{pmatrix}$==，==$\begin{pmatrix}A&O\\C&B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&O\\-B^{-1}CA^{-1}&B^{-1}\end{pmatrix}$==。`,
             notes: [
-              R`不用死记，会推：设逆为 $\begin{pmatrix}X&Y\\Z&W\end{pmatrix}$，乘出来令等于 $\begin{pmatrix}E&O\\O&E\end{pmatrix}$，逐块解出 $X,Y,Z,W$（30讲 第2讲 例2.16 p68–69「不必记忆，但应理解推导方法」）`,
+              R`不用死记，会推：设逆为 $\begin{pmatrix}X&Y\\Z&W\end{pmatrix}$，乘出来令等于 $\begin{pmatrix}E&O\\O&E\end{pmatrix}$，逐块解出 $X,Y,Z,W$；也可以对 $(H\ \ E)$ 作分块初等行变换（李永乐讲义 第2章 例2.25 p56）`,
               R`记忆检查：对角块直接求逆；非对角块是「==左边夹 $A^{-1}$ 或 $B^{-1}$，中间是 $C$，前面一个负号==」，乘法顺序按行列能乘来定`
             ],
             quiz: R`$\begin{pmatrix}E&C\\O&E\end{pmatrix}^{-1}=$？`
@@ -163,8 +164,8 @@
             id: "p11", kind: "方法", name: "分块矩阵的伴随", page: "教材 例1.35 p46",
             body: R`分块矩阵也是矩阵，==$M^*=|M|\,M^{-1}$== 照样成立：先用分块公式求 $|M|$ 和 $M^{-1}$，再相乘。例如 $\begin{pmatrix}O&A\\B&O\end{pmatrix}^*=(-1)^{mn}|A||B|\begin{pmatrix}O&B^{-1}\\A^{-1}&O\end{pmatrix}$。`,
             notes: [
-              R`结果常要再写成伴随：$|A|A^{-1}=A^*$，所以 $|A||B|B^{-1}=|A|B^*$，$|A||B|A^{-1}=|B|A^*$（30讲 第2讲 例2.10 p62）`,
-              R`不能「各块分别取伴随」：$\begin{pmatrix}A&O\\O&B\end{pmatrix}^*\neq\begin{pmatrix}A^*&O\\O&B^*\end{pmatrix}$，正确的是 $\begin{pmatrix}|B|A^*&O\\O&|A|B^*\end{pmatrix}$（9讲 第3讲 p37「分块矩阵亦满足 $AA^*=|A|E$」）`
+              R`结果常要再写成伴随：$|A|A^{-1}=A^*$，所以 $|A||B|B^{-1}=|A|B^*$，$|A||B|A^{-1}=|B|A^*$（李永乐讲义 第2章 例2.24 p55）`,
+              R`不能「各块分别取伴随」：$\begin{pmatrix}A&O\\O&B\end{pmatrix}^*\neq\begin{pmatrix}A^*&O\\O&B^*\end{pmatrix}$，正确的是 $\begin{pmatrix}|B|A^*&O\\O&|A|B^*\end{pmatrix}$`
             ],
             quiz: R`$A$、$B$ 都是 2 阶，$|A|=2$，$|B|=3$，$\begin{pmatrix}A&O\\O&B\end{pmatrix}^*$ 的左上块是 $A^*$ 的几倍？`
           }
@@ -177,19 +178,19 @@
             id: "p12", kind: "方法", name: "分块初等变换", page: "教材 p46",
             body: R`分块矩阵也能像普通矩阵一样做初等变换：==一块行左乘一个矩阵加到另一块行==（$r_2+Kr_1$，$K$ 写在左边），==一块列右乘一个矩阵加到另一块列==（$c_2+c_1K$，$K$ 写在右边）。这样做不改变秩，不改变行列式（倍加型）。`,
             notes: [
-              R`等价于左乘或右乘分块初等矩阵：$\begin{pmatrix}E&O\\K&E\end{pmatrix}\begin{pmatrix}A&B\\C&D\end{pmatrix}=\begin{pmatrix}A&B\\C+KA&D+KB\end{pmatrix}$（9讲 第4讲 例4.4 p45）`,
+              R`等价于左乘或右乘分块初等矩阵：$\begin{pmatrix}E&O\\K&E\end{pmatrix}\begin{pmatrix}A&B\\C&D\end{pmatrix}=\begin{pmatrix}A&B\\C+KA&D+KB\end{pmatrix}$（李永乐讲义 第2章 p55 解题笔记）`,
               R`==行变换乘在左边，列变换乘在右边==：例1.36 里是 $r_1-Ar_2$（$A$ 左乘第 2 块行）和 $c_1-c_2A$（$A$ 右乘第 2 块列）（p46）`,
               R`初等变换求逆的分块写法：$E_1\cdots E_k(A\ \ E)=(E\ \ A^{-1})$，$E_1\cdots E_k(A\ \ B)=(E\ \ A^{-1}B)$（课堂例题 命题2）`
             ],
             quiz: R`把 $\begin{pmatrix}A&O\\C&B\end{pmatrix}$ 右上角变出 $A$、左下角不变，应该做哪一种块列变换？`
           },
           {
-            id: "p13", kind: "结论", name: "分块矩阵的秩", page: "教材 例1.36 p46；9讲 第4讲 p42、p46",
+            id: "p13", kind: "结论", name: "分块矩阵的秩", page: "教材 例1.36 p46",
             body: R`==$r\begin{pmatrix}A&O\\O&B\end{pmatrix}=r(A)+r(B)$==；==$r\begin{pmatrix}A&O\\C&B\end{pmatrix}\geqslant r(A)+r(B)$==。证秩的等式或不等式时，先构造这样的分块矩阵，再用分块初等变换变形。`,
             notes: [
               R`例1.36：$\begin{pmatrix}A&O\\O&E-A\end{pmatrix}\to\begin{pmatrix}A-A^2&O\\O&E\end{pmatrix}$，得 $r(A)+r(E-A)=r(A-A^2)+n$，所以 $A^2=A\Leftrightarrow r(A)+r(E-A)=n$（p46）`,
-              R`Sylvester 不等式：$A_{m\times n},B_{n\times s}$，==$r(AB)\geqslant r(A)+r(B)-n$==，由 $\begin{pmatrix}A&O\\-E_n&B\end{pmatrix}\to\begin{pmatrix}O&AB\\-E_n&O\end{pmatrix}$ 得出（课堂例题 例7；9讲 第4讲 ⑧ p42，证明 p46）`,
-              R`特例：$AB=O\Rightarrow r(A)+r(B)\leqslant n$（9讲 第4讲 p46）`
+              R`Sylvester 不等式：$A_{m\times n},B_{n\times s}$，==$r(AB)\geqslant r(A)+r(B)-n$==，由 $\begin{pmatrix}A&O\\-E_n&B\end{pmatrix}\to\begin{pmatrix}O&AB\\-E_n&O\end{pmatrix}$ 得出（课堂例题 例7）`,
+              R`特例：$AB=O\Rightarrow r(A)+r(B)\leqslant n$（Sylvester 不等式取 $AB=O$）`
             ],
             quiz: R`$A$ 是 $n$ 阶矩阵，$A^2=A$，$r(A)=r$，$r(E-A)=$？`
           }
@@ -212,7 +213,7 @@
           ],
           refs: [
             { src: "教材 p43", text: "某些矩阵进行适当分块后，其中很多子块成为特殊的矩阵，例如成为零矩阵或对角阵，这时进行乘法运算时会很方便" },
-            { src: "30讲 第2讲 p54", text: "注意：对于乘法的运算要注意，分块相乘后，左边的矩阵仍在左边，右边的矩阵仍在右边" }
+            { src: "李永乐讲义 第2章 p32", text: R`$\begin{bmatrix}A&B\\C&D\end{bmatrix}\begin{bmatrix}X&Y\\Z&W\end{bmatrix}=\begin{bmatrix}AX+BZ&AY+BW\\CX+DZ&CY+DW\end{bmatrix}$` }
           ]
         },
         think: R`$A$ 的右上、左下都是零块，$B$ 的上面是 $E_2$。在 $A$ 的第 2、3 列之间画竖线，$B$ 就要在第 2、3 行之间画横线，两边分法才对得上`,
@@ -224,7 +225,7 @@
           R`++拼起来++：$AB=\begin{pmatrix}1&2\\3&4\\4&6\end{pmatrix}$（已用代码验算）`
         ],
         pitfall: R`!!$A$ 的列分法和 $B$ 的行分法不一致!!；!!$QR$ 写成 $RQ$!!`,
-        practice: R`教材 例1.32（p43）、练习题1.6 第1题（p46，答案 $AB=\begin{pmatrix}7&8&9&1\\8&7&6&-1\\0&0&0&2\end{pmatrix}$）；30讲 第2讲 p54`
+        practice: R`教材 例1.32（p43）、练习题1.6 第1题（p46，答案 $AB=\begin{pmatrix}7&8&9&1\\8&7&6&-1\\0&0&0&2\end{pmatrix}$）`
       },
       {
         id: "t2", name: "分块对角矩阵求逆",
@@ -240,7 +241,7 @@
           ],
           refs: [
             { src: "教材 p43", text: "若某矩阵 $A$ 的分块矩阵是对角阵，且作为分块矩阵，它的对角元素均为可逆矩阵，这时 $A$ 的逆矩阵有较简便的形式" },
-            { src: "30讲 第2讲 p66", text: R`若 $A,B$ 均是可逆方阵，则 $\begin{bmatrix}A&O\\O&B\end{bmatrix}^{-1}=\begin{bmatrix}A^{-1}&O\\O&B^{-1}\end{bmatrix}$` }
+            { src: "李永乐讲义 第2章 p33", text: R`若 $A,B$ 分别是 $m$ 阶与 $n$ 阶可逆矩阵，则 $\begin{bmatrix}A&O\\O&B\end{bmatrix}^{-1}=\begin{bmatrix}A^{-1}&O\\O&B^{-1}\end{bmatrix}$` }
           ]
         },
         think: R`第 1 行、第 1 列除了 $-2$ 全是 0，所以 $A=\mathrm{diag}(A_1,A_2)$，$A_1=(-2)$ 是 1 阶、$A_2$ 是 3 阶。4 阶求逆变成 1 阶 + 3 阶`,
@@ -266,7 +267,7 @@
             R`++算出具体块后拼回去，乘一下验算++`
           ],
           refs: [
-            { src: "30讲 第2讲 例2.16 p69", text: "请考生用本题的方法推得此类求逆公式，不必记忆，但应理解推导方法，要用时，临时推导即可" },
+            { src: "李永乐讲义 第2章 例2.25 p56", text: R`设 $H^{-1}=\begin{bmatrix}X&Y\\Z&W\end{bmatrix}$，则 $\begin{bmatrix}A&C\\O&B\end{bmatrix}\begin{bmatrix}X&Y\\Z&W\end{bmatrix}=\begin{bmatrix}E_m&O\\O&E_n\end{bmatrix}$` },
             { src: "教材 练习题1.6 第4题 p47", text: R`分块矩阵 $\begin{pmatrix}A&C\\O&B\end{pmatrix}$ 的逆为 $\begin{pmatrix}A^{-1}&-A^{-1}CB^{-1}\\O&B^{-1}\end{pmatrix}$` }
           ]
         },
@@ -279,12 +280,12 @@
           R`++拼起来++：逆为 $\begin{pmatrix}0&1&-3&-4\\1&0&-1&-2\\0&0&1&0\\0&0&0&1\end{pmatrix}$（已用代码验算）`
         ],
         pitfall: R`!!$-A^{-1}CB^{-1}$ 写成 $-CA^{-1}B^{-1}$!!（顺序由「能乘」决定）；!!忘了负号!!`,
-        practice: R`教材 练习题1.6 第4、5题（p47）；30讲 第2讲 例2.16（p68–69）；9讲 第3讲 p35`
+        practice: R`教材 练习题1.6 第4、5题（p47）；李永乐讲义 第2章 例2.25（p56）`
       },
       {
         id: "t4", name: "副对角分块矩阵求逆",
         signal: R`==非零块在副对角线上==（左上、右下是零块），求逆`,
-        example: { q: R`设 $A=\begin{pmatrix}0&0&0&2&-1\\0&0&1&1&2\\0&0&-1&-1&-1\\1&3&0&0&0\\-1&2&0&0&0\end{pmatrix}$，求 $A^{-1}$。`, src: "30讲 第2讲 例2.15（p67–68）" },
+        example: { q: R`设 $A=\begin{pmatrix}0&a_1&0&\cdots&0\\0&0&a_2&\cdots&0\\\vdots&\vdots&\vdots&&\vdots\\0&0&0&\cdots&a_{n-1}\\a_n&0&0&\cdots&0\end{pmatrix}$，其中 $a_i\neq0$（$i=1,2,\cdots,n$），则 $A^{-1}=$ ____。`, src: "严选题 第2章 自测练习 第28题（p22）" },
         idea: {
           key: R`==$\begin{pmatrix}O&B\\C&O\end{pmatrix}^{-1}=\begin{pmatrix}O&C^{-1}\\B^{-1}&O\end{pmatrix}$==：两块各自求逆，再交换位置。`,
           how: [
@@ -293,19 +294,19 @@
             R`++逆矩阵：右上放 $C^{-1}$，左下放 $B^{-1}$，零块形状跟着变++`
           ],
           refs: [
-            { src: "30讲 第2讲 p66", text: R`$\begin{bmatrix}O&A\\B&O\end{bmatrix}^{-1}=\begin{bmatrix}O&B^{-1}\\A^{-1}&O\end{bmatrix}$` },
-            { src: "30讲 第2讲 p68", text: "注 副对角线分块矩阵的逆，可推广如下……" }
+            { src: "李永乐讲义 第2章 p33", text: R`若 $B,C$ 分别是 $m$ 阶与 $n$ 阶可逆矩阵，则 $\begin{bmatrix}O&B\\C&O\end{bmatrix}^{-1}=\begin{bmatrix}O&C^{-1}\\B^{-1}&O\end{bmatrix}$` },
+            { src: "李永乐讲义 第2章 练习题严选 提示 p64", text: "(A)(B) 用分块求逆；(C)(D) 用初等行变换" }
           ]
         },
-        think: R`左上 $3\times2$ 和右下 $2\times3$ 全是 0，右上是 3 阶 $B$、左下是 2 阶 $C$。5 阶求逆拆成 3 阶 + 2 阶`,
-        first: R`$B=\begin{pmatrix}0&2&-1\\1&1&2\\-1&-1&-1\end{pmatrix}$，$C=\begin{pmatrix}1&3\\-1&2\end{pmatrix}$，$A=\begin{pmatrix}O&B\\C&O\end{pmatrix}$`,
+        think: R`非零元只在「第 $i$ 行第 $i+1$ 列」和左下角。在第 1 列右边、第 $n-1$ 行下面画线：右上是 $n-1$ 阶对角阵，左下是 1 阶块 $(a_n)$，左上、右下全是 0`,
+        first: R`$A=\begin{pmatrix}O&B\\C&O\end{pmatrix}$，$B=\mathrm{diag}(a_1,\cdots,a_{n-1})$（$n-1$ 阶），$C=(a_n)$（1 阶）`,
         steps: [
-          R`++求 $B^{-1}$++：用 $(B\mid E)$ 行变换得 $B^{-1}=\begin{pmatrix}-\frac12&-\frac32&-\frac52\\\frac12&\frac12&\frac12\\0&1&1\end{pmatrix}$`,
-          R`++求 $C^{-1}$++：$|C|=5$，主对调、副变号：$C^{-1}=\frac15\begin{pmatrix}2&-3\\1&1\end{pmatrix}$`,
-          R`++交换位置++：$A^{-1}=\begin{pmatrix}O&C^{-1}\\B^{-1}&O\end{pmatrix}=\begin{pmatrix}0&0&0&\frac25&-\frac35\\0&0&0&\frac15&\frac15\\-\frac12&-\frac32&-\frac52&0&0\\\frac12&\frac12&\frac12&0&0\\0&1&1&0&0\end{pmatrix}$（已用代码验算）`
+          R`++求 $B^{-1}$++：对角阵求逆就是对角元取倒数，$B^{-1}=\mathrm{diag}\left(\frac1{a_1},\cdots,\frac1{a_{n-1}}\right)$`,
+          R`++求 $C^{-1}$++：1 阶块取倒数，$C^{-1}=\left(\frac1{a_n}\right)$`,
+          R`++交换位置++：$A^{-1}=\begin{pmatrix}O&C^{-1}\\B^{-1}&O\end{pmatrix}=\begin{pmatrix}0&0&\cdots&0&\frac1{a_n}\\\frac1{a_1}&0&\cdots&0&0\\0&\frac1{a_2}&\cdots&0&0\\\vdots&\vdots&&\vdots&\vdots\\0&0&\cdots&\frac1{a_{n-1}}&0\end{pmatrix}$（已用代码验算 $n=5$）`
         ],
         pitfall: R`!!逆矩阵写成 $\begin{pmatrix}O&B^{-1}\\C^{-1}&O\end{pmatrix}$（没交换）!!；!!零块形状照抄原来的!!`,
-        practice: R`30讲 第2讲 例2.15（p67–68）；教材 复习题1 第1(6)、1(7)题（p51）；9讲 第3讲 p35`
+        practice: R`教材 复习题1 第1(6)、1(7)题（p51）；严选题 第2章 自测练习 第28题（p22）`
       },
       {
         id: "t5", name: "交换行列化成分块三角，求行列式",
@@ -321,7 +322,7 @@
           ],
           refs: [
             { src: "教材 定理1.10 p45", text: R`设 $A$ 和 $B$ 分别为 $m$ 和 $n$ 阶的矩阵，则 $\begin{vmatrix}A&O\\C&B\end{vmatrix}=\begin{vmatrix}A&D\\O&B\end{vmatrix}=|A||B|$` },
-            { src: "30讲 第1讲 p23", text: R`$\begin{vmatrix}O&A\\B&O\end{vmatrix}=\begin{vmatrix}C&A\\B&O\end{vmatrix}=\begin{vmatrix}O&A\\B&C\end{vmatrix}=(-1)^{mn}|A||B|$` }
+            { src: "教材 例1.35 p46", text: R`$\begin{vmatrix}O&A\\B&O\end{vmatrix}=(-1)^{mn}|A|\cdot|B|$` }
           ]
         },
         think: R`前两行只有第 4、5 列非零，后三行只有第 1、2、3 列非零，是 $\begin{vmatrix}O&A\\B&O\end{vmatrix}$ 型（$A$ 是 2 阶、$B$ 是 3 阶），$(-1)^{2\times3}=1$。教材的做法是把第 4、5 列逐次挪到最前面`,
@@ -333,12 +334,12 @@
           R`++得结果++：$D=3\times2=6$（已用代码验算）`
         ],
         pitfall: R`!!对调次数数错，符号错!!；!!$\begin{vmatrix}A&B\\C&D\end{vmatrix}$ 当成 $|A||D|-|B||C|$!!`,
-        practice: R`教材 例1.34（p45）；30讲 第1讲 p23；1000题基础篇 第2章 第6题（p48）`
+        practice: R`教材 例1.34（p45）；教材 复习题1 第1(7)题（p51）`
       },
       {
         id: "t6", name: "求分块矩阵的伴随矩阵",
         signal: R`给出 $\begin{pmatrix}O&A\\B&O\end{pmatrix}$、$\begin{pmatrix}A&O\\O&B\end{pmatrix}$ 一类==抽象分块矩阵，求它的伴随==`,
-        example: { q: R`设 $A,B$ 均为 2 阶方阵，$|A|=2$，$|B|=3$，则分块矩阵 $\begin{pmatrix}O&A\\B&O\end{pmatrix}$ 的伴随矩阵为 (A) $\begin{pmatrix}O&3B^*\\2A^*&O\end{pmatrix}$　(B) $\begin{pmatrix}O&2B^*\\3A^*&O\end{pmatrix}$　(C) $\begin{pmatrix}O&3A^*\\2B^*&O\end{pmatrix}$　(D) $\begin{pmatrix}O&2A^*\\3B^*&O\end{pmatrix}$`, src: "30讲 第2讲 例2.10（p62）；李永乐 第2章 例2.24（p56）" },
+        example: { q: R`设 $A,B$ 均为 2 阶方阵，$|A|=2$，$|B|=3$，则分块矩阵 $\begin{pmatrix}O&A\\B&O\end{pmatrix}$ 的伴随矩阵为 (A) $\begin{pmatrix}O&3B^*\\2A^*&O\end{pmatrix}$　(B) $\begin{pmatrix}O&2B^*\\3A^*&O\end{pmatrix}$　(C) $\begin{pmatrix}O&3A^*\\2B^*&O\end{pmatrix}$　(D) $\begin{pmatrix}O&2A^*\\3B^*&O\end{pmatrix}$`, src: "李永乐讲义 第2章 例2.24（2009 数一，p55）" },
         idea: {
           key: R`==$M^*=|M|M^{-1}$==：分块公式求 $|M|$ 和 $M^{-1}$，乘起来，再用 $|A|A^{-1}=A^*$ 改写。`,
           how: [
@@ -349,7 +350,7 @@
           ],
           refs: [
             { src: "教材 例1.35 p46", text: R`根据伴随矩阵与逆矩阵的关系，得 $\begin{pmatrix}O&A\\B&O\end{pmatrix}^*=(-1)^{mn}|A|\cdot|B|\begin{pmatrix}O&B^{-1}\\A^{-1}&O\end{pmatrix}$` },
-            { src: "9讲 第3讲 p37", text: "记住：分块矩阵也是矩阵，矩阵若满足的公式（如 $AA^*=|A|E$），则分块矩阵亦满足" }
+            { src: "李永乐讲义 第2章 例2.24 评注 p55", text: R`本题考查的知识点有3个：一是用公式 $A^*=|A|A^{-1}$ 求伴随矩阵，二是行列式的拉普拉斯展开式，三是分块矩阵的求逆公式` }
           ]
         },
         think: R`伴随矩阵不能逐元素算（4 阶有 16 个代数余子式）。走 $M^*=|M|M^{-1}$，两件事都有分块公式`,
@@ -361,7 +362,7 @@
           R`++选择++：$\begin{pmatrix}O&2B^*\\3A^*&O\end{pmatrix}$，选 (B)`
         ],
         pitfall: R`!!各块分别取伴随!!；!!$6B^{-1}$ 写成 $6B^*$!!（还要除以 $|B|$）；!!忘了 $(-1)^{mn}$!!`,
-        practice: R`教材 例1.35（p46）；30讲 第2讲 例2.10（p62）；李永乐 第2章 例2.24（p56）；1000题基础篇 第2章 第7题（p48）`
+        practice: R`教材 例1.35（p46）；李永乐讲义 第2章 例2.24（p55）`
       },
       {
         id: "t7", name: "AB = O：按列分块，推出 |A| = 0 求参数",
@@ -376,8 +377,8 @@
             R`++展开 $|A|=0$ 解参数++`
           ],
           refs: [
-            { src: "9讲 第3讲 p36", text: R`若 $A_{m\times n}B_{n\times s}=O$，将 $B$，$O$ 按列分块……则 $A\beta_i=0$，故 $\beta_i$ 是 $Ax=0$ 的解，且 $r(A)+r(B)\leqslant n$` },
-            { src: "李永乐 第2章 p33", text: "即 B 的列向量是齐次方程组 Ax = 0 的解" }
+            { src: "李永乐讲义 第2章 练习题严选 提示 p64", text: R`$AB=O$，$B\neq O$，说明齐次方程组 $Ax=0$ 有非零解，故 $|A|=0$` },
+            { src: "李永乐讲义 第2章 p33", text: "即 B 的列向量是齐次方程组 Ax = 0 的解" }
           ]
         },
         think: R`$B$ 不知道，只知道非零。把 $B$ 拆成三列，$AB=O$ 说每一列都是 $Ax=0$ 的解，非零列就是非零解；方阵齐次方程组有非零解 $\Leftrightarrow|A|=0$`,
@@ -388,7 +389,34 @@
           R`++解++：$7t+21=0$，$t=-3$（已用代码验算）`
         ],
         pitfall: R`!!由 $AB=O$ 推出 $A=O$ 或 $B=O$!!；!!忘了用 $B\neq O$ 这个条件!!`,
-        practice: R`教材 练习题1.6 第3题（p47）；教材 复习题1 第2(3)题（p52）；9讲 第3讲 p36；1.5 节题型「AB = O 型」`
+        practice: R`教材 练习题1.6 第3题（p47）；教材 复习题1 第2(3)题（p52）；李永乐讲义 第2章 例2.30（p60）；严选题 第2章 自测练习 第19题（p20，和练习题1.6 第3题同题）；1.5 节题型「AB = O 型」`
+      },
+      {
+        id: "t11", name: "分块对角矩阵求 A^n",
+        signal: R`求 $A^n$，==矩阵沿主对角线分成几块，块外全是 0==`,
+        example: { q: R`设 $A=\begin{pmatrix}3&1&0&0\\0&3&0&0\\0&0&3&9\\0&0&1&3\end{pmatrix}$，则 $A^n=$ ____。`, src: "李永乐讲义 第2章 例2.22（p54）" },
+        idea: {
+          key: R`==$\begin{pmatrix}B&O\\O&C\end{pmatrix}^n=\begin{pmatrix}B^n&O\\O&C^n\end{pmatrix}$==，各块按自己的特点求幂：$kE+$ 幂零阵用二项式，秩 1 阵用 $C^n=(\mathrm{tr}\,C)^{n-1}C$。`,
+          how: [
+            R`++沿零块画线，拆成 $\mathrm{diag}(B,C)$++`,
+            R`++看每块的形状：$\lambda E+N$（$N$ 幂零）还是秩 1++`,
+            R`++$\lambda E+N$：二项式展开，$N^2=O$ 时只剩两项；秩 1：$C^n=(\mathrm{tr}\,C)^{n-1}C$++`,
+            R`++放回原位，取 $n=1$ 检查++`
+          ],
+          refs: [
+            { src: "李永乐讲义 第2章 p33", text: R`若 $B,C$ 分别是 $m$ 阶与 $s$ 阶矩阵，则 $\begin{bmatrix}B&O\\O&C\end{bmatrix}^n=\begin{bmatrix}B^n&O\\O&C^n\end{bmatrix}$` },
+            { src: "李永乐讲义 第2章 例2.22 p54", text: "由分块矩阵公式……我们只需分别算出两块的 n 次幂" }
+          ]
+        },
+        think: R`左上 $\begin{pmatrix}3&1\\0&3\end{pmatrix}=3E+N$，$N^2=O$；右下 $\begin{pmatrix}3&9\\1&3\end{pmatrix}$ 两行成比例，秩 1，迹 6`,
+        first: R`$A=\begin{pmatrix}B&O\\O&C\end{pmatrix}$，$B=\begin{pmatrix}3&1\\0&3\end{pmatrix}$，$C=\begin{pmatrix}3&9\\1&3\end{pmatrix}$，$A^n=\begin{pmatrix}B^n&O\\O&C^n\end{pmatrix}$`,
+        steps: [
+          R`++求 $B^n$++：$B=3E+N$，$N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，$N^2=O$，$3E$ 与 $N$ 可交换，二项式展开只剩两项：$B^n=3^nE+n\cdot3^{n-1}N=\begin{pmatrix}3^n&n\cdot3^{n-1}\\0&3^n\end{pmatrix}$`,
+          R`++求 $C^n$++：$C=\begin{pmatrix}3\\1\end{pmatrix}(1\ \ 3)$，$(1\ \ 3)\begin{pmatrix}3\\1\end{pmatrix}=6=\mathrm{tr}\,C$，所以 $C^n=6^{n-1}C$`,
+          R`++放回原位++：$A^n=\begin{pmatrix}3^n&n\cdot3^{n-1}&0&0\\0&3^n&0&0\\0&0&3\cdot6^{n-1}&9\cdot6^{n-1}\\0&0&6^{n-1}&3\cdot6^{n-1}\end{pmatrix}$（已用代码验算 $n=1,\cdots,5$）`
+        ],
+        pitfall: R`!!把整个 4 阶矩阵直接逐个元素求 $n$ 次方!!；!!$(3E+N)^n$ 展开时漏掉 $n\cdot3^{n-1}N$ 这一项!!`,
+        practice: R`李永乐讲义 第2章 例2.22（p54）；1.1 节题型「求 $A^n$」`
       },
       {
         id: "t8", name: "研 · 分块初等变换证明秩的等式或不等式",
@@ -403,8 +431,7 @@
             R`++比较两边得到等式，再讨论 $Z=O$ 的条件++`
           ],
           refs: [
-            { src: "教材 p46", text: "分块矩阵也可以像普通矩阵一样进行初等变换" },
-            { src: "9讲 第4讲 p46", text: R`故 $r(AB)+n=r\left(\begin{bmatrix}E&O\\O&AB\end{bmatrix}\right)=r\left(\begin{bmatrix}B&E\\O&A\end{bmatrix}\right)\geqslant r(A)+r(B)$` }
+            { src: "教材 p46", text: "分块矩阵也可以像普通矩阵一样进行初等变换" }
           ]
         },
         think: R`左边是两个秩相加，正好是 $\begin{pmatrix}A&O\\O&E-A\end{pmatrix}$ 的秩。注意 $A+(E-A)=E$：把第 1 块列加到第 2 块列、第 1 块行加到第 2 块行，右下角就凑出 $E$，再用 $E$ 把其余块消掉`,
@@ -416,7 +443,7 @@
           R`++比较秩++：$r(A)+r(E-A)=r(A-A^2)+n$，所以 $r(A)+r(E-A)=n\Leftrightarrow r(A-A^2)=0\Leftrightarrow A^2=A$`
         ],
         pitfall: R`!!块行变换把矩阵乘在右边!!（$r_1-Ar_2$ 是左乘）；!!以为 $r(A)+r(B)=r(A+B)$!!`,
-        practice: R`教材 例1.36（p46）；课堂例题 例7（Sylvester 不等式）；9讲 第4讲 ⑧（p42，证明 p46）；1000题强化篇 第4章 第1题（p139）`
+        practice: R`教材 例1.36（p46）；课堂例题 例7（Sylvester 不等式）`
       },
       {
         id: "t9", name: "研 · 比较几个分块矩阵的秩",
@@ -431,8 +458,8 @@
             R`++用 $r(XY)\leqslant r(X)$、题设（如 $ABC=O$）比较大小++`
           ],
           refs: [
-            { src: "9讲 第4讲 例4.4 p45", text: R`对于 $\begin{bmatrix}O&A\\BC&E\end{bmatrix}$，将分块矩阵的第2行的（-A）倍加至第1行` },
-            { src: "9讲 第3讲 p37", text: "见到新的分块矩阵，要想到上面的①②，或初等变换" }
+            { src: "李永乐讲义 第2章 p55 解题笔记", text: R`$\begin{bmatrix}E&O\\P&E\end{bmatrix}\begin{bmatrix}A&B\\C&D\end{bmatrix}=\begin{bmatrix}A&B\\PA+C&PB+D\end{bmatrix}$` },
+            { src: "李永乐讲义 第2章 p55", text: "左乘是不是类似于初等矩阵左乘的效果？那么右乘会如何？" }
           ]
         },
         think: R`三个矩阵都有 $E$，各自用 $E$ 消元：消完后分别剩 $-ABC$、$AB$、$-ABAB$ 加一个 $E$，而 $ABC=O$`,
@@ -444,7 +471,7 @@
           R`++比较++：$0\leqslant r(ABAB)\leqslant r(AB)$，所以 $r_1\leqslant r_3\leqslant r_2$，选 (B)`
         ],
         pitfall: R`!!左乘、右乘搞反，消不掉!!；!!忘了 $E$ 贡献的 $n$!!`,
-        practice: R`9讲 第4讲 例4.4（p44–45）；1000题强化篇 第4章 第4、6题（p139）；9讲 第3讲 例3.18（p37）`
+        practice: R`李永乐讲义 第2章 p54–55「练习1」（分块初等矩阵左乘、右乘各算一遍）；题型 9 的例题`
       },
       {
         id: "t10", name: "研 · 分块乘法化简，判断分块矩阵可逆",
@@ -459,7 +486,7 @@
             R`++$|PQ|=|P||Q|$，$|P|=|A|\neq0$，所以 $Q$ 可逆 $\Leftrightarrow|PQ|\neq0$++`
           ],
           refs: [
-            { src: "9讲 第3讲 p37", text: "分块矩阵也是矩阵，矩阵若满足的公式（如 $AA^*=|A|E$），则分块矩阵亦满足" },
+            { src: "李永乐讲义 第2章 例2.26 p57", text: R`$\begin{bmatrix}E&O\\-A&E\end{bmatrix}\begin{bmatrix}E&B\\A&E\end{bmatrix}=\begin{bmatrix}E&B\\O&E-AB\end{bmatrix}$` },
             { src: "教材 定理1.10 p45", text: R`$\begin{vmatrix}A&D\\O&B\end{vmatrix}=|A||B|$` }
           ]
         },
@@ -472,7 +499,34 @@
           R`++下结论++：$|A|\neq0$，所以 $Q$ 可逆 $\Leftrightarrow|Q|\neq0\Leftrightarrow\alpha^{\mathrm T}A^{-1}\alpha\neq b$`
         ],
         pitfall: R`!!把 $\alpha^{\mathrm T}A^*\alpha$ 当成矩阵!!（它是 $1\times1$，一个数）；!!$A^*A$ 写成 $E$!!`,
-        practice: R`1000题强化篇 第3章 第8题（p138）；9讲 第3讲 p37`
+        practice: R`李永乐讲义 第2章 例2.26（p57，证 $E-AB$ 可逆 $\Rightarrow E-BA$ 可逆）；题型 12`
+      },
+      {
+        id: "t12", name: "研 · 分块乘法求行列式 |A B; B A|",
+        signal: R`抽象分块矩阵==没有零块==，要求行列式，或证 $|E-AB|=|E-BA|$ 一类等式`,
+        example: { q: R`已知 $A,B$ 是 $n$ 阶矩阵。(1) $\begin{pmatrix}E&E\\O&E\end{pmatrix}\begin{pmatrix}A&B\\B&A\end{pmatrix}\begin{pmatrix}E&-E\\O&E\end{pmatrix}=$ ____；(2) $\begin{vmatrix}A&B\\B&A\end{vmatrix}=$ ____。`, src: "严选题 第2章 例19（p15）" },
+        idea: {
+          key: R`==左乘、右乘行列式为 1 的分块初等矩阵，造出零块==，变成分块三角后用 $|A||B|$。`,
+          how: [
+            R`++选分块初等矩阵：$\begin{pmatrix}E&P\\O&E\end{pmatrix}$ 或 $\begin{pmatrix}E&O\\P&E\end{pmatrix}$，行列式都是 1++`,
+            R`++左乘做块行变换、右乘做块列变换，目标是出现 $O$ 块++`,
+            R`++两边取行列式：$|P||M||Q|=|M|$++`,
+            R`++用定理1.10 拆成两个 $n$ 阶行列式之积++`
+          ],
+          refs: [
+            { src: "李永乐讲义 第2章 p55 解题笔记", text: R`$\begin{bmatrix}E&P\\O&E\end{bmatrix}\begin{bmatrix}A&B\\C&D\end{bmatrix}=\begin{bmatrix}A+PC&B+PD\\C&D\end{bmatrix}$` },
+            { src: "李永乐讲义 第2章 例2.26 p57", text: R`$\begin{vmatrix}E&O\\-A&E\end{vmatrix}\cdot\begin{vmatrix}E&B\\A&E\end{vmatrix}=\begin{vmatrix}E&B\\O&E-AB\end{vmatrix}$` }
+          ]
+        },
+        think: R`左乘 $\begin{pmatrix}E&E\\O&E\end{pmatrix}$ 是把第 2 块行加到第 1 块行，右乘 $\begin{pmatrix}E&-E\\O&E\end{pmatrix}$ 是第 1 块列的 $-1$ 倍加到第 2 块列，右上角正好消成 $O$`,
+        first: R`$\begin{pmatrix}E&E\\O&E\end{pmatrix}\begin{pmatrix}A&B\\B&A\end{pmatrix}=\begin{pmatrix}A+B&B+A\\B&A\end{pmatrix}$`,
+        steps: [
+          R`++再右乘++：$\begin{pmatrix}A+B&A+B\\B&A\end{pmatrix}\begin{pmatrix}E&-E\\O&E\end{pmatrix}=\begin{pmatrix}A+B&O\\B&A-B\end{pmatrix}$，这就是 (1) 的答案`,
+          R`++取行列式++：两个分块初等矩阵的行列式都是 1，所以 $\begin{vmatrix}A&B\\B&A\end{vmatrix}=\begin{vmatrix}A+B&O\\B&A-B\end{vmatrix}$`,
+          R`++用分块三角公式++：$\begin{vmatrix}A&B\\B&A\end{vmatrix}=|A+B|\,|A-B|$（已用代码随机验算）`
+        ],
+        pitfall: R`!!写成 $|A|^2-|B|^2$!!（照搬二阶行列式）；!!左乘、右乘的块写反，消不出零块!!`,
+        practice: R`严选题 第2章 例19（p15）；李永乐讲义 第2章 例2.26（p57）；题型 11`
       }
     ],
 
@@ -486,9 +540,10 @@
       { id: "e7", wrong: R`分块对角矩阵的伴随就是各块的伴随：$\begin{pmatrix}A&O\\O&B\end{pmatrix}^*=\begin{pmatrix}A^*&O\\O&B^*\end{pmatrix}$`, why: R`$M^*=|M|M^{-1}=|A||B|\begin{pmatrix}A^{-1}&O\\O&B^{-1}\end{pmatrix}$，每块多出另一块的行列式`, right: R`$\begin{pmatrix}|B|A^*&O\\O&|A|B^*\end{pmatrix}$`, test: R`$A=(2)$，$B=(3)$，$\mathrm{diag}(2,3)^*=$？`, ans: R`$\mathrm{diag}(3,2)$，而各块伴随拼起来是 $\mathrm{diag}(1,1)$`, link: "题型 6" },
       { id: "e8", wrong: R`$\begin{pmatrix}A&C\\O&B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&-C\\O&B^{-1}\end{pmatrix}$ 或 $\begin{pmatrix}A^{-1}&-CA^{-1}B^{-1}\\O&B^{-1}\end{pmatrix}$`, why: R`右上块要由「乘出来等于 $O$」解出：$AY+CB^{-1}=O\Rightarrow Y=-A^{-1}CB^{-1}$；$C$ 是 $m\times n$，只有 $A^{-1}C B^{-1}$ 这个顺序能乘`, right: R`$-A^{-1}CB^{-1}$；拿不准就设四块待定，乘出来比较`, test: R`$\begin{pmatrix}2&1\\0&1\end{pmatrix}^{-1}$ 的右上元是多少？`, ans: R`$-\frac12\cdot1\cdot1=-\frac12$`, link: "题型 3" },
       { id: "e9", wrong: R`由 $AB=O$ 推出 $A=O$ 或 $B=O$`, why: R`矩阵有零因子；$AB=O$ 只说明 $B$ 的列是 $Ax=0$ 的解`, right: R`$AB=O$ 且 $B\neq O\Rightarrow Ax=0$ 有非零解 $\Rightarrow r(A)<n$（方阵时 $|A|=0$）`, test: R`$\begin{pmatrix}1&1\\1&1\end{pmatrix}\begin{pmatrix}1&1\\-1&-1\end{pmatrix}=$？`, ans: R`$O$，两个因子都不是零矩阵`, link: "题型 7" },
-      { id: "e10", wrong: R`块行变换「第 2 块行乘 $K$ 加到第 1 块行」写成 $r_1+r_2K$`, why: R`块行变换是左乘分块初等矩阵，$K$ 乘在被加块的左边；右乘是块列变换`, right: R`块行：$r_1+Kr_2$（左乘）；块列：$c_1+c_2K$（右乘）`, test: R`想用 $\begin{pmatrix}A&A\\A&E\end{pmatrix}$ 的 $E$ 消掉右上角的 $A$，应做 $r_1-Ar_2$ 还是 $r_1-r_2A$？`, ans: R`$r_1-Ar_2$：$(A,\ A)-A(A,\ E)=(A-A^2,\ O)$`, link: "题型 8" },
+      { id: "e10", wrong: R`块行变换「第 2 块行乘 $K$ 加到第 1 块行」写成 $r_1+r_2K$`, why: R`块行变换是左乘分块初等矩阵，$K$ 乘在被加块的左边；右乘是块列变换`, right: R`块行：$r_1+Kr_2$（左乘）；块列：$c_1+c_2K$（右乘）`, test: R`想用 $\begin{pmatrix}A&A\\A&E\end{pmatrix}$ 的 $E$ 消掉右上角的 $A$，应做 $r_1-Ar_2$ 还是 $r_1-r_2A$？`, ans: R`$r_1-Ar_2$：$(A,\ A)-A(A,\ E)=(A-A^2,\ O)$`, link: "题型 9" },
       { id: "e11", wrong: R`$\begin{vmatrix}A&O\\C&B\end{vmatrix}=|A||B|$ 对任何分块都成立`, why: R`要求 $A$、$B$ 是方阵；对角块不是方阵时没有 $|A|$`, right: R`先检查对角块是不是方阵；不是方阵时换一种分法或直接展开`, test: R`$\begin{vmatrix}1&2&0\\3&4&0\\5&6&7\end{vmatrix}$ 可以分成哪两块方阵？值是多少？`, ans: R`左上 $\begin{pmatrix}1&2\\3&4\end{pmatrix}$、右下 $(7)$，值 $=(-2)\cdot7=-14$`, link: "知识点 分块三角矩阵的行列式" },
-      { id: "e12", wrong: R`分块对角矩阵求逆时把 1 阶块 $(a)$ 的逆写成 $(a)$ 或 $(-a)$`, why: R`1 阶块的逆是倒数`, right: R`$(a)^{-1}=\left(\frac1a\right)$，$a\neq0$`, test: R`$\mathrm{diag}\left(-2,\begin{pmatrix}1&1\\0&1\end{pmatrix}\right)^{-1}$ 的第 1 个对角元？`, ans: R`$-\frac12$`, link: "题型 2" }
+      { id: "e12", wrong: R`分块对角矩阵求逆时把 1 阶块 $(a)$ 的逆写成 $(a)$ 或 $(-a)$`, why: R`1 阶块的逆是倒数`, right: R`$(a)^{-1}=\left(\frac1a\right)$，$a\neq0$`, test: R`$\mathrm{diag}\left(-2,\begin{pmatrix}1&1\\0&1\end{pmatrix}\right)^{-1}$ 的第 1 个对角元？`, ans: R`$-\frac12$`, link: "题型 2" },
+      { id: "e13", wrong: R`$\begin{vmatrix}A&B\\B&A\end{vmatrix}=|A|^2-|B|^2$`, why: R`块是矩阵，不能照搬二阶行列式；要先用分块初等变换造零块`, right: R`$\begin{vmatrix}A&B\\B&A\end{vmatrix}=|A+B|\,|A-B|$`, test: R`$A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$，$B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$，两种算法各得多少？`, ans: R`$|A|^2-|B|^2=0$；而 $|A+B||A-B|=1\cdot(-1)=-1$，直接算 4 阶行列式也是 $-1$（已用代码验算）`, link: "题型 12" }
     ]
   });
 })();
