@@ -242,6 +242,7 @@ $$A=\frac{A+A^{\mathrm T}}{2}+\frac{A-A^{\mathrm T}}{2}.$$`,
       },
       {
         id: "t3", name: "求 Aⁿ：秩为 1 的矩阵（αβᵀ 型）",
+        exam: "4/10", examNote: "填空小题",
         signal: R`求高次幂 $A^n$，且==各行（列）成比例==；或者题目直接给 ==$A=\alpha\beta^{\mathrm T}$==、$\alpha^{\mathrm T}\beta$`,
         example: { q: R`已知 $\alpha=(1,2,3)$，$\beta=\left(1,\frac12,\frac13\right)$，$A=\alpha^{\mathrm T}\beta$，求 $A^n$。`, src: "教材 练习题1.1 第3题 p9；同 30讲 例2.1 注(2) p55" },
         idea: {
