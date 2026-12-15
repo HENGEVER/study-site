@@ -273,6 +273,7 @@ h3 { font: 700 16px/1.4 var(--f-display); margin: 0; }
 .tc-name { font: 700 16.5px/1.4 var(--f-display); }
 .badge-t { font-size: 12px; font-weight: 700; padding: 0 7px; border-radius: 4px; line-height: 20px; }
 .badge-t.yan { background: var(--yan-soft); color: var(--yan); }
+.badge-t.exam { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
 .status { margin-left: auto; font: 500 12px var(--f-mono); padding: 1px 8px; border-radius: 999px; background: var(--paper); color: var(--muted); border: 1px solid var(--line); }
 .status.s-learned { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
 .status.s-ok { color: var(--ok); }
@@ -1191,6 +1192,7 @@ function typesHtml(d) {
   const key = t => d.id + "/" + t.id;
   const show = types.filter(t => {
     if (filter === "yan") return t.tag === "研";
+    if (filter === "exam") return !!t.exam;
     if (filter === "final") return t.level === "期末";
     if (filter.startsWith("b:")) return t.block === filter.slice(2);
     if (filter === "todo") { const s = statusOf(key(t)); return s.cls !== "s-learned" && s.cls !== "s-ok"; }
@@ -1198,13 +1200,13 @@ function typesHtml(d) {
   });
   const cover = uiFlag("coverIdea", true), doOn = uiFlag("doMode", false);
   const fbtn = (v, label) => `<button class="chip" type="button" data-f="${v}" aria-pressed="${filter === v}">${label}</button>`;
-  return `<div class="toolbar"><div class="chips">${types.some(t => t.level) ? fbtn("final", "期末必会 " + types.filter(t => t.level === "期末").length) : ""}${fbtn("all", "全部")}${fbtn("todo", "还没掌握")}${types.some(t => t.tag === "研") ? fbtn("yan", "研") : ""}${(d.blocks || []).map(b => fbtn("b:" + b.id, b.name)).join("")}</div>
+  return `<div class="toolbar"><div class="chips">${types.some(t => t.level) ? fbtn("final", "期末必会 " + types.filter(t => t.level === "期末").length) : ""}${types.some(t => t.exam) ? fbtn("exam", "期末高频 " + types.filter(t => t.exam).length) : ""}${fbtn("all", "全部")}${fbtn("todo", "还没掌握")}${types.some(t => t.tag === "研") ? fbtn("yan", "研") : ""}${(d.blocks || []).map(b => fbtn("b:" + b.id, b.name)).join("")}</div>
     ${toggle("coverIdea", "遮住通法", cover)}${toggle("doMode", "做完模式", doOn)}
     <div class="tally" id="tally">${tallyHtml(d)}</div></div>
   ${doOn ? `<p class="note do-tip">做完模式：在 GoodNotes 里写完整过程（可以点「计时」），写完再点「对照答案」。不用打 ✓：没做出点 ✗，看了提示才做出点「提示」。</p>` : ""}<div class="cards ${cover ? "cover-on" : ""}${doOn ? " do-on" : ""}" data-cover="coverIdea">${show.length ? show.map(t => {
     const i = types.indexOf(t) + 1, k = key(t);
     return `<article class="tcard panel" data-key="${k}">
-      <div class="tc-head"><span class="tc-no">题型 ${i}</span><span class="tc-name">${nameHtml(t.name)}</span>${t.level ? `<span class="badge-t lv-${t.level === "期末" ? "f" : "u"}">${esc(t.level)}</span>` : ""}${t.block && d.blocks ? `<span class="badge-b">${esc((d.blocks.find(b => b.id === t.block) || {}).name || "")}</span>` : ""}${t.tag === "研" ? `<span class="badge-t yan">研</span>` : ""}</div>
+      <div class="tc-head"><span class="tc-no">题型 ${i}</span><span class="tc-name">${nameHtml(t.name)}</span>${t.exam ? `<span class="badge-t exam" title="江南期末真题 2020 后 10 份里出现的卷数">期末高频 ${esc(t.exam)}${t.examNote ? " · " + esc(t.examNote) : ""}</span>` : ""}${t.level ? `<span class="badge-t lv-${t.level === "期末" ? "f" : "u"}">${esc(t.level)}</span>` : ""}${t.block && d.blocks ? `<span class="badge-b">${esc((d.blocks.find(b => b.id === t.block) || {}).name || "")}</span>` : ""}${t.tag === "研" ? `<span class="badge-t yan">研</span>` : ""}</div>
       <div class="tc-body">
         <div class="row sig"><span class="lab">看到</span><div>${md(t.signal)}</div></div>
         <div class="row"><span class="lab">例题</span><div>${md(t.example.q)}<div class="src">${esc(t.example.src)}</div></div></div>
