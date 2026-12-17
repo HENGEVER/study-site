@@ -473,6 +473,63 @@ article.wr.panel { padding: 12px 16px; }
 .badge-t.lv-f { background: var(--accent-soft); color: var(--accent); }
 .badge-t.lv-u { background: var(--line); color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* ===== 期末总纲 ===== */
+.final-bar { border-color: var(--bad); }
+.final-bar b { color: var(--bad); }
+.final-bar .go { color: var(--bad); }
+.toc-final { display: block; margin: 6px 0 8px; padding: 8px 10px; border: 1px solid var(--bad); border-radius: var(--r); color: var(--bad); font-weight: 500; text-decoration: none; font-size: 14px; }
+.toc-final:hover { background: var(--bad-soft); }
+.fn-nav { margin: 10px 0 6px; }
+.fn-nav a.chip { text-decoration: none; color: inherit; }
+.fn-sec { margin: 22px 0 8px; scroll-margin-top: 70px; }
+.fn-sec > h2 { font-size: 19px; margin: 0 0 4px; }
+.fn-sum { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 12px 16px; margin: 12px 0; font-size: 14px; }
+.fn-sum b { font: 600 18px var(--f-mono); }
+.sk-row { padding: 12px 16px; margin: 8px 0; }
+.sk-row h3 { font-size: 15px; margin: 0 0 2px; }
+.sk-row .chips { margin-top: 8px; }
+a.gchip { text-decoration: none; color: inherit; display: inline-flex; gap: 6px; align-items: center; }
+a.gchip:hover { border-color: var(--accent); color: var(--accent); }
+.gchip .n, .fg-n { font: 600 12px var(--f-mono); color: var(--bad); }
+.tier { margin: 16px 0 6px; font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.fg { padding: 12px 16px; margin: 8px 0; scroll-margin-top: 70px; }
+.fg.t1 { border-left: 4px solid var(--bad); }
+.fg.t2 { border-left: 4px solid var(--mid); }
+.fg.t3 { border-left: 4px solid var(--line); }
+.fg-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.fg-head h3 { font-size: 16px; margin: 0; }
+.fg-n { font-size: 13px; padding: 1px 8px; border: 1px solid var(--bad); border-radius: 999px; background: var(--bad-soft); }
+.fg-how { font-size: 13.5px; color: var(--muted); margin: 4px 0 6px; }
+.ft { border-top: 1px dashed var(--line); padding: 8px 0 4px; }
+.ft-h { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 14px; }
+.ft-h .c { font: 12px var(--f-mono); color: var(--muted); }
+.ft-p { font-size: 12.5px; color: var(--muted); margin: 3px 0; }
+.ft-p a { color: var(--accent); text-decoration: none; margin-right: 6px; white-space: nowrap; }
+.cards { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+a.cardlink { display: inline-flex; gap: 6px; align-items: center; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: var(--r); padding: 3px 8px; font-size: 13px; background: var(--sheet); max-width: 100%; }
+a.cardlink:hover { border-color: var(--accent); color: var(--accent); }
+a.cardlink .k { font: 11.5px var(--f-mono); color: var(--muted); flex: none; }
+a.cardlink .st { font: 11.5px var(--f-mono); color: var(--muted); flex: none; }
+a.cardlink .st.s-bad, a.cardlink .st.s-hint { color: var(--bad); }
+a.cardlink .st.s-learned { color: var(--ok); }
+.skip li { margin: 3px 0; font-size: 14px; }
+.sp { padding: 12px 16px; margin: 8px 0; }
+.sp h3 { font-size: 15px; margin: 0 0 2px; }
+.sp ul { margin: 6px 0 0; padding-left: 1.2em; }
+.sp li { margin: 5px 0; font-size: 14px; }
+.sp li a { font-size: 12px; color: var(--accent); text-decoration: none; margin-left: 6px; white-space: nowrap; }
+.pp-tabs { margin: 8px 0; }
+.pp-tabs .chip.ord { border-color: var(--bad); }
+.pq { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pq td, .pq th { border-top: 1px solid var(--line); padding: 7px 6px; vertical-align: top; text-align: left; }
+.pq th { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.pq td.no { font: 12.5px var(--f-mono); white-space: nowrap; }
+.pq td.sc { font: 12.5px var(--f-mono); color: var(--muted); white-space: nowrap; }
+.pq .tp { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.pq .tp a { color: var(--bad); text-decoration: none; }
+@media (max-width: 640px) { .pq td.sc, .pq th.sc { display: none; } }
+.fg-wzx { font-size: 12.5px; color: var(--muted); margin: 0 0 6px; }
+.fg-wzx b { color: var(--accent); font-weight: 600; }
 </style>
 
 <header class="top">
@@ -572,6 +629,7 @@ const DATA_FILES = [
   "数据/第12章-第3节.js",
   "数据/第12章-第4节.js",
   "数据/第12章-章末.js",
+  "数据/期末总纲.js",
   "数据/错题.js"
 ];
 
@@ -596,7 +654,8 @@ window.KB = {
   seeds: {}, seedNotes(o) { Object.assign(this.seeds, o); },
   cues: {}, seedCues(o) { Object.assign(this.cues, o); },
   addChapterEnd(d) { d.id = "c" + d.chapter + "-end"; this.chapterEnds[d.chapter] = d; },
-  wrong: [], addWrong(a) { this.wrong.push(...a); }
+  wrong: [], addWrong(a) { this.wrong.push(...a); },
+  final: null, setFinal(d) { this.final = d; }
 };
 
 /* ===== 4. 记录（本机浏览器）：marks = 题型卡 ✓△✗；srs = 复习间隔 ===== */
@@ -916,7 +975,7 @@ function closeToc() { $("#toc").classList.remove("open"); $("#tocBtn").setAttrib
 })();
 function renderToc(cur) {
   const nav = $("#toc");
-  nav.innerHTML = `<div class="toc-head"><b>目录</b><button class="btn" id="tocClose" type="button" aria-label="收起目录">✕</button></div>` + CATALOG.map(c => {
+  nav.innerHTML = `<div class="toc-head"><b>目录</b><button class="btn" id="tocClose" type="button" aria-label="收起目录">✕</button></div>${KB.final ? `<a class="toc-final" href="#final">期末总纲 · 题型总表和真题索引</a>` : ""}` + CATALOG.map(c => {
     const have = c.sections.filter(s => KB.sections[s[0]]).length;
     const open = (cur && String(cur).split(/[.-]/)[0].replace("c", "") === String(c.n)) || (!cur && c.n === 1);
     const items = c.sections.map(s => KB.sections[s[0]]
@@ -961,6 +1020,7 @@ function renderHome() {
       <h1>高等数学知识网页</h1>
       <p>一章分成各小节，最后一页是章末考研难度提升。每节先是<strong>知识框架</strong>，一张图讲清知识点之间怎么连起来，然后分三栏：<strong>知识点</strong>、<strong>题型梳理</strong>、<strong>易错点</strong>。知识点、题型、易错点旁都有 <strong>☆</strong>（标为不熟）和 <strong>✗ / 提示 / △</strong> 标记。右上角的<strong>复习</strong>里有薄弱清单、速认模式、限时抽题和间隔复习；<strong>搜索</strong>能查全站。</p>
     </div>
+    ${finalBanner()}
     ${todayBanner()}
     <div class="home-grid">${cards}</div>
     <div class="howto panel">
@@ -1805,6 +1865,113 @@ function showWrong(tgt) {
   if (!wrFetched) { wrFetched = true; const before = JSON.stringify(WRONG); loadWrong().then(ok => { if (ok && JSON.stringify(WRONG) !== before && location.hash.startsWith("#wrong")) renderWrong(tgt); }); }
 }
 
+
+/* ===== 11b. 期末总纲（数据在 数据/期末总纲.js） ===== */
+function finalBanner() {
+  if (!KB.final) return "";
+  const days = Math.max(0, Math.round((Date.parse(KB.final.examDate) - Date.parse(today())) / 864e5));
+  return `<a class="today-bar final-bar panel" href="#final"><b>期末总纲</b><span>卷面骨架、题型总表、${KB.final.papers.filter(p => !p.extra).length} 份真题逐题索引 · 离考试那周还有 ${days} 天</span><span class="go">进入 →</span></a>`;
+}
+function cardOf(key) {
+  const i = key.indexOf("/"), sid = key.slice(0, i), tid = key.slice(i + 1);
+  const m = sid.match(/^c(\d+)-end$/);
+  const d = m ? KB.chapterEnds[+m[1]] : KB.sections[sid];
+  if (!d) return null;
+  const list = tid[0] === "p" ? [].concat(...(d.points || []).map(g => g.items)) : (d.types || []);
+  const o = list.find(x => x.id === tid);
+  return o ? { d, o, href: "#" + sid + ":" + tid, label: (m ? "第" + CN[+m[1]] + "章章末" : sid) } : null;
+}
+function finalStats(F) {
+  const tp = {}, gp = {};
+  F.papers.filter(p => !p.extra).forEach(p => p.qs.forEach(q => (q.tp || []).forEach(t => { (tp[t] = tp[t] || []); if (!tp[t].some(x => x.p === p.id && x.no === q.no)) tp[t].push({ p: p.id, no: q.no }); })));
+  F.topics.forEach(t => { const g = (gp[t.group] = gp[t.group] || new Set()); (tp[t.id] || []).forEach(x => g.add(x.p)); });
+  return { tp, gp: k => (gp[k] ? gp[k].size : 0), np: F.papers.filter(p => !p.extra).length };
+}
+function cardLinkHtml(k) {
+  const c = cardOf(k);
+  if (!c) return `<span class="cardlink"><span class="k">${esc(k)}</span>（还没有这张卡）</span>`;
+  const st = statusOf(k);
+  const nm = (c.o.name || "").replace(/^研 · /, "");
+  return `<a class="cardlink" href="${c.href}"><span class="k">${esc(c.label)}</span><span>${md(nm)}</span>${st.text !== "未标" ? `<span class="st ${st.cls}">${esc(st.text)}</span>` : ""}</a>`;
+}
+function renderFinal() {
+  curSec = null;
+  const F = KB.final;
+  if (!F) { renderHome(); return; }
+  const S = finalStats(F), N = S.np;
+  const groups = F.groups.map(g => ({ g, n: S.gp(g.id) })).sort((a, b) => b.n - a.n);
+  const T1 = (F.tiers || [7, 3])[0], T2 = (F.tiers || [7, 3])[1];
+  const tierOf = n => n >= T1 ? 1 : n >= T2 ? 2 : 1 <= n ? 3 : 0;
+  const TIER = ["", `必拿档（≥ ${T1}/${N}，每卷都可能出）`, `常考档（${T2}–${T1 - 1}/${N}）`, `偶考档（${T2 > 2 ? "1–" + (T2 - 1) : "1"}/${N}，会通法就够）`];
+  const days = Math.max(0, Math.round((Date.parse(F.examDate) - Date.parse(today())) / 864e5));
+  /* 必拿档卡片的标记统计 */
+  const t1keys = [...new Set(F.topics.filter(t => tierOf(S.gp(t.group)) === 1).flatMap(t => t.links))].filter(k => cardOf(k));
+  const pend = t1keys.filter(k => /s-bad|s-hint/.test(statusOf(k).cls)).length;
+  const gname = id => (F.groups.find(g => g.id === id) || {}).name || id;
+  const skel = F.skeleton.map(r => `<div class="sk-row panel"><h3>${esc(r.part)}</h3><div class="note">${esc(r.score)}</div><div class="chips">${r.groups.map(id => `<a class="chip gchip" href="#final:g-${id}">${md(gname(id))}<span class="n">${S.gp(id)}/${N}</span></a>`).join("")}</div></div>`).join("");
+  let lastTier = 0;
+  const table = groups.filter(x => x.n > 0).map(({ g, n }) => {
+    const tr = tierOf(n);
+    const head = tr !== lastTier ? `<div class="tier">${TIER[tr]}</div>` : ""; lastTier = tr;
+    const tps = F.topics.filter(t => t.group === g.id).map(t => {
+      const occ = S.tp[t.id] || [];
+      const ps = [...new Set(occ.map(x => x.p))];
+      if (!occ.length) return "";
+      return `<div class="ft"><div class="ft-h"><span>${md(t.name)}</span><span class="c">${ps.length}/${N}</span></div>
+        <div class="ft-p">${occ.map(x => `<a href="#final:p-${encodeURIComponent(x.p)}">${esc(x.p)} 第${esc(x.no)}题</a>`).join("")}</div>
+        <div class="cards">${t.links.map(cardLinkHtml).join("")}</div></div>`;
+    }).join("");
+    return `${head}<div class="fg panel t${tr}" id="fg-${g.id}"><div class="fg-head"><h3>${md(g.name)}</h3><span class="fg-n">${n}/${N}</span></div><div class="fg-how">${md(g.how)}</div>${g.wzx ? `<div class="fg-wzx"><b>武忠祥</b>　${md(g.wzx)}</div>` : ""}${tps}</div>`;
+  }).join("");
+  const spine = F.spine.map(c => {
+    const cat = CATALOG.find(x => x.n === c.ch) || { title: "" };
+    return `<div class="sp panel"><h3>${c.title ? esc(c.title) : `第${CN[c.ch]}章 ${esc(cat.title)}`}</h3><div class="note">${md(c.line)}</div><ul>${c.must.map(m => { const cc = cardOf(m.k); return `<li>${md(m.t)}${cc ? `<a href="${cc.href}">${esc(cc.label)} ${esc(cc.o.name)}${cc.o.page ? " · " + esc(cc.o.page) : ""} →</a>` : ""}</li>`; }).join("")}</ul></div>`;
+  }).join("");
+  const papers = F.papers.slice().sort((a, b) => (a.order || 99) - (b.order || 99));
+  const cur = papers.find(p => p.id === store.ui.fp) || papers[0];
+  const tname = id => (F.topics.find(t => t.id === id) || {});
+  $("#main").innerHTML = `
+    <div class="eyebrow">期末总复习 · ${esc(F.source || "江南期末真题 " + N + " 份")} · 更新 ${esc(F.updated)}</div>
+    <h1>期末总纲</h1>
+    <p>${md(F.intro)}</p>
+    <div class="fn-sum panel"><span>离考试那周还有 <b>${days}</b> 天</span><span>必拿档 <b>${groups.filter(x => tierOf(x.n) === 1).length}</b> 个题型块、<b>${t1keys.length}</b> 张卡</span><span>其中标着 ✗ /「提示」待重做 <b>${pend}</b> 张</span></div>
+    <nav class="fn-nav chips"><a class="chip" href="#final:s-skel">卷面骨架</a><a class="chip" href="#final:s-table">题型总表</a><a class="chip" href="#final:s-skip">不用花时间</a><a class="chip" href="#final:s-spine">${esc(F.spineName || "四章主线")}</a><a class="chip" href="#final:s-papers">逐卷索引</a><a class="chip" href="#final:s-plan">刷卷顺序</a></nav>
+    <section class="fn-sec" id="fs-skel"><h2>一、卷面骨架</h2><div class="note">${md(F.skelNote || "")}点题型块跳到总表里那一块，数字是 ${N} 份卷里出现的卷数。</div>${skel}</section>
+    <section class="fn-sec" id="fs-table"><h2>二、题型总表</h2><div class="note">按出现卷数从高到低排。每个考点下面是它在哪几份卷第几题出现（点开跳到那份卷的索引），再下面是去练的题型卡和你在卡上的标记。</div>${table}</section>
+    <section class="fn-sec" id="fs-skip"><h2>三、不用花时间</h2><div class="note">${N} 份卷里没考过的，知道是什么就行。</div><ul class="skip panel sp">${F.skip.map(x => `<li>${md(x)}</li>`).join("")}</ul></section>
+    <section class="fn-sec" id="fs-spine"><h2>四、${esc(F.spineName || "四章主线")}和必背结论</h2><div class="note">合上页面能默写出来才算会，点右边跳到知识点原文。</div>${spine}</section>
+    <section class="fn-sec" id="fs-papers"><h2>五、逐卷索引</h2><div class="note">${md(F.papersNote || "")}</div>
+      <div class="chips pp-tabs">${papers.map(p => `<button class="chip${p.order ? " ord" : ""}" type="button" data-fp="${qa(p.id)}" aria-pressed="${p.id === cur.id}">${p.order ? p.order + "·" : ""}${esc(p.id)}${p.extra ? "（不计频率）" : ""}</button>`).join("")}</div>
+      <div id="ppBody"></div></section>
+    <section class="fn-sec" id="fs-plan"><h2>六、刷卷顺序</h2><div class="sp panel"><ul>${F.plan.map(x => `<li>${md(x)}</li>`).join("")}</ul><p><a class="btn" href="#wrong">去错题区</a></p></div></section>`;
+  const showPaper = p => {
+    store.ui.fp = p.id; rawSave();
+    $$(".pp-tabs .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.fp === p.id));
+    const body = $("#ppBody");
+    body.innerHTML = `<div class="panel sp"><h3>${esc(p.name)}</h3><div class="note">${esc(p.struct)}</div>
+      <table class="pq"><thead><tr><th>题</th><th class="sc">分</th><th>考什么 → 去练</th></tr></thead><tbody>${p.qs.map(q => `<tr><td class="no">${esc(q.no)}</td><td class="sc">${q.sc}</td><td>${md(q.q)}
+        ${(q.tp || []).map(id => { const t = tname(id); return `<div class="tp"><a href="#final:g-${t.group}">${md(gname(t.group))}</a> · ${md(t.name || id)}</div><div class="cards">${(t.links || []).slice(0, 2).map(cardLinkHtml).join("")}</div>`; }).join("")}</td></tr>`).join("")}</tbody></table></div>`;
+    typeset(body);
+  };
+  $$(".pp-tabs .chip").forEach(b => b.addEventListener("click", () => showPaper(papers.find(p => p.id === b.dataset.fp))));
+  showPaper(cur);
+  typeset($("#main"));
+}
+function finalFocus(tgt) {
+  const F = KB.final; if (!F) return;
+  let el = null;
+  if (tgt.startsWith("p-")) {
+    const id = decodeURIComponent(tgt.slice(2));
+    const b = $$(".pp-tabs .chip").find(x => x.dataset.fp === id);
+    if (b) b.click();
+    el = $("#fs-papers");
+  } else if (tgt.startsWith("g-")) el = $("#fg-" + tgt.slice(2));
+  else if (tgt.startsWith("s-")) el = $("#fs-" + tgt.slice(2));
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (el.classList.contains("fg")) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+}
+
 /* ===== 12. 路由 ===== */
 function route() {
   let h = decodeURIComponent(location.hash.slice(1)), tgt = "";
@@ -1815,6 +1982,7 @@ function route() {
   let m;
   if (KB.sections[h]) { renderToc(h); renderSection(KB.sections[h]); }
   else if ((m = h.match(/^c(\d+)-end$/))) { renderToc(h); renderChapterEnd(+m[1]); }
+  else if (h === "final") { renderToc(null); renderFinal(); updateDot(); window.scrollTo(0, 0); if (tgt) setTimeout(() => finalFocus(tgt), 80); return; }
   else if (h === "wrong") { renderToc(null); showWrong(tgt); updateDot(); window.scrollTo(0, 0); return; }
   else if (h === "today") { renderToc(null); renderToday(); }
   else if (h === "review") { renderToc(null); renderHub(); }
