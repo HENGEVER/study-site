@@ -216,6 +216,7 @@ $$A^{-1}=\frac{1}{|A|}A^*,\qquad \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac
       },
       {
         id: "t2", name: "由矩阵等式证明可逆并求逆（凑成 AB = E）",
+        exam: "3/10", examNote: "填空选择：凑因式求逆（23秋A、24春A、25秋B）",
         signal: R`给出 ==$A$ 满足的多项式等式==（如 $A^2-2A-4E=O$），要==证 $A$ 或 $A+kE$ 可逆并求逆==`,
         example: { q: R`若 $n$ 阶矩阵 $A$ 满足 $A^2-2A-4E=O$，证明 $A+E$ 可逆，并求 $(A+E)^{-1}$。`, src: "教材 练习题1.2 第2题 p15" },
         idea: {
@@ -283,6 +284,7 @@ $$A^{-1}=\frac{1}{|A|}A^*,\qquad \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac
       },
       {
         id: "t6", name: "幂零矩阵：Aᵏ = O 时求 (E − A)⁻¹",
+        exam: "2/10", examNote: "证明或选择：Aᵏ=O 证 E±A 可逆（22.5补考、25秋A）",
         signal: R`已知 ==$A^k=O$==（幂零矩阵），要证 ==$E-A$ 或 $E+A$ 可逆==并求逆`,
         example: { q: R`设 $A$ 为 $n$ 阶矩阵，$A^3=O$。证明 $E-A$ 和 $E+A$ 都可逆，并求它们的逆。`, src: "课堂例题" },
         idea: {
@@ -321,6 +323,7 @@ $$A^{-1}=\frac{1}{|A|}A^*,\qquad \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac
       },
       {
         id: "t5", name: "研 · 用 AA* = |A|E 求伴随矩阵或它的逆",
+        exam: "4/10", examNote: "伴随求行列式 |A*|、|(A*)*|（22秋A、23春A、24春A、25秋B）",
         signal: R`问 $A^*$、$(A^*)^{-1}$、$(A^*)^*$ 这类==与伴随矩阵有关的量==，$A$ 是具体矩阵`,
         example: { q: R`设 $A=\begin{pmatrix}1&2&0\\2&2&0\\3&4&5\end{pmatrix}$，$A^*$ 是 $A$ 的伴随矩阵，则 $(A^*)^{-1}=$ ____。`, src: "30讲 第2讲 例2.9 p61–62" },
         idea: {

@@ -218,6 +218,7 @@ $$A=\frac{A+A^{\mathrm T}}{2}+\frac{A-A^{\mathrm T}}{2}.$$`,
       },
       {
         id: "t2", name: "判断运算公式是否成立（交换律陷阱）",
+        exam: "3/10", examNote: "选择题：判断运算公式（22秋A、25秋A、25秋B）",
         signal: R`问 $(A+B)^2=A^2+2AB+B^2$、$(AB)^k=A^kB^k$、「$AB=O$ 则 $A=O$ 或 $B=O$」等==是否成立，或要求举反例==`,
         example: { q: R`设 $A=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$，$B=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}$，求 $AB$ 和 $BA$，并说明它说明了矩阵乘法的哪些性质。`, src: "教材 例1.3 p6" },
         idea: {

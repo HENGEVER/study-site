@@ -253,6 +253,7 @@ p30 初等矩阵的第二个例子转换稿有误，按「E 的第 2 行乘 3 �
       },
       {
         id: "t3", name: "初等行变换求逆矩阵",
+        exam: "2/10", examNote: "填空；分块求逆另有 2 份（22秋A、22秋补考B）",
         signal: R`==具体的 3 阶及以上方阵求逆==（3 阶也可用伴随，4 阶以上一般用这个）`,
         example: { q: R`设 $A=\begin{pmatrix}0&2&-1\\1&1&2\\-1&-1&-1\end{pmatrix}$，求 $A^{-1}$。`, src: "30讲 第2讲 例2.12 p65" },
         idea: {
@@ -277,6 +278,7 @@ p30 初等矩阵的第二个例子转换稿有误，按「E 的第 2 行乘 3 �
       },
       {
         id: "t4", name: "由初等变换写初等矩阵（左行右列）",
+        exam: "2/10", examNote: "填空：初等矩阵夹乘（21秋A、23春A）",
         signal: R`==文字描述==「$A$ 的第几行（列）……得到 $B$，再……得到 $C$」，问 $C=PAQ$ 中的 $P$、$Q$，或选择题判断哪个等式成立`,
         example: { q: R`设 $A$ 是 3 阶矩阵，将 $A$ 的第 1 列与第 2 列互换得到 $B$，再将 $B$ 的第 2 列加到第 3 列得到 $C$，则满足 $AQ=C$ 的可逆矩阵 $Q$ 为（　）。(A) $\begin{pmatrix}0&1&0\\1&0&0\\1&0&1\end{pmatrix}$　(B) $\begin{pmatrix}0&1&0\\1&0&1\\0&0&1\end{pmatrix}$　(C) $\begin{pmatrix}0&1&0\\1&0&0\\0&1&1\end{pmatrix}$　(D) $\begin{pmatrix}0&1&1\\1&0&0\\0&0&1\end{pmatrix}$`, src: "30讲 第2讲 例2.14 p66–67" },
         idea: {
@@ -299,6 +301,7 @@ p30 初等矩阵的第二个例子转换稿有误，按「E 的第 2 行乘 3 �
       },
       {
         id: "t5", name: "解矩阵方程",
+        exam: "6/10", examNote: "5–8 分计算小题（20秋A、21秋A、22.5补考、22秋A、24春A、25秋A）",
         signal: R`==方程里有未知矩阵 $X$==，如 $AX+E=A^2+X$、$AX=A+2X$`,
         example: { q: R`设 $A=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}$，矩阵 $X$ 满足 $AX+E=A^2+X$，求 $X$。`, src: "教材 练习题1.4 第5题 p34" },
         idea: {
@@ -403,6 +406,7 @@ p30 初等矩阵的第二个例子转换稿有误，按「E 的第 2 行乘 3 �
       },
       {
         id: "t7", name: "研 · 初等矩阵的幂：P₁ᵐ A P₂ⁿ",
+        exam: "3/10", examNote: "填空：P₁ᵐAP₂ⁿ（20秋A、22.5补考、22秋补考B）",
         signal: R`==初等矩阵的高次幂夹着一个矩阵==，如 $\begin{pmatrix}1&0\\-1&1\end{pmatrix}^3A\begin{pmatrix}0&1\\1&0\end{pmatrix}^{-5}$`,
         example: { q: R`$\begin{pmatrix}1&0\\-1&1\end{pmatrix}^{3}\begin{pmatrix}1&2\\-1&3\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}^{-5}=$ ____。`, src: "9讲 第3讲 例3.6 p21" },
         idea: {
